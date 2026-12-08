@@ -102,29 +102,15 @@ export default function Home() {
               </p>
               <span className="go">Find care →</span>
             </Link>
-            <Link href="/personal-experiences" className="card card-link">
-              <h3>Personal Experiences</h3>
+            <Link href="/survey" className="card card-link">
+              <h3>Habit check-in</h3>
               <p>
-                Stories from people who lived with the signs before they had a
-                name for them.
+                A short, private survey showing how everyday habits can overlap
+                across several conditions.
               </p>
-              <span className="go">Read &amp; share →</span>
+              <span className="go">Take the check-in →</span>
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <Link href="/survey" className="card card-link">
-            <h3>Habit check-in</h3>
-            <p>
-              A short, private survey that shows how everyday habits can overlap
-              across several conditions, and which patterns come up most often
-              for you.
-            </p>
-            <span className="go">Take the check-in →</span>
-          </Link>
         </div>
       </section>
 

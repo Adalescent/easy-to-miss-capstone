@@ -40,14 +40,14 @@ export default function SurveyPage() {
       <section className="section">
         <div className="wrap">
           <p className="section-label">Help this capstone</p>
-          <h2>Share your answers anonymously</h2>
+          <h2>Take the capstone survey</h2>
           <hr className="rule" />
           <div className="prose" style={{ marginTop: 20 }}>
             <p>
-              The check-in above is private. To help this project learn how
-              well people recognize these signs, anonymous answers are also
-              collected through a short Google Form. It asks nothing that
-              identifies you, and you can skip any question.
+              The check-in above is private. Separately, you can help this
+              project learn how well people recognize subtle signs by
+              answering a short Google Form. It takes about a minute and
+              doesn’t ask for your name or email address.
             </p>
           </div>
 
@@ -60,14 +60,14 @@ export default function SurveyPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Open the anonymous survey
+                  Open the survey in a new tab
                 </a>
               </p>
               {GOOGLE_FORM_EMBED_URL ? (
                 <div className="form-embed">
                   <iframe
                     src={GOOGLE_FORM_EMBED_URL}
-                    title="Anonymous capstone survey (Google Form)"
+                    title="Capstone survey (Google Form)"
                     loading="lazy"
                   >
                     Loading…
@@ -78,7 +78,7 @@ export default function SurveyPage() {
           ) : (
             <div className="callout note">
               <h3>Survey link coming soon</h3>
-              <p>The anonymous Google Form will be posted here.</p>
+              <p>The Google Form will be posted here.</p>
             </div>
           )}
 

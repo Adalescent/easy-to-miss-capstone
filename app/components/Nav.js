@@ -7,7 +7,6 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/information", label: "Information" },
   { href: "/medical-and-insurance", label: "Medical & Insurance" },
-  { href: "/personal-experiences", label: "Personal Experiences" },
   { href: "/survey", label: "Survey" },
   { href: "/sources", label: "Sources" },
 ];

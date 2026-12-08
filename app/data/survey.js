@@ -8,8 +8,10 @@
 //   GOOGLE_FORM_EMBED_URL  Optional. In Google Forms choose Send, then the
 //                          embed tab (<>), and copy the address inside
 //                          src="..." (it ends in ?embedded=true).
-export const GOOGLE_FORM_URL = "";
-export const GOOGLE_FORM_EMBED_URL = "";
+export const GOOGLE_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScPt2ldlPd7JMraRd7R0RjLoIBtrkZxY1dfW83hdKKNrW_ang/viewform?usp=header";
+export const GOOGLE_FORM_EMBED_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScPt2ldlPd7JMraRd7R0RjLoIBtrkZxY1dfW83hdKKNrW_ang/viewform?embedded=true";
 
 // How often a habit has shown up over the last few months.
 export const scale = [

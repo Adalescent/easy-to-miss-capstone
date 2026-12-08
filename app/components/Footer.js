@@ -18,7 +18,6 @@ export default function Footer() {
             <Link href="/">Home</Link>
             <Link href="/information">Information</Link>
             <Link href="/medical-and-insurance">Medical &amp; Insurance</Link>
-            <Link href="/personal-experiences">Personal Experiences</Link>
             <Link href="/survey">Survey</Link>
             <Link href="/sources">Sources</Link>
           </div>
