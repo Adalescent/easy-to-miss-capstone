@@ -1,0 +1,17 @@
+{
+  "name": "subtle-hidden-mental-disorders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capstone informational website on subtle and hidden mental disorders by Nykayla Boyer Moore.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
