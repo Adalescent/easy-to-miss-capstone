@@ -7,6 +7,7 @@
 
    The page also carries these attributes while fun mode is on:
      data-theme   surprise | sunny | ocean | berry | forest | midnight
+                  | autumn-woods | autumn-study | autumn-harvest
      data-motion  lively | calm     (calm is forced when the device asks for less motion)
      data-font    readable          (only if the easier-to-read font is on)
    and two variables: --mode-color (the switch's random color) and --mode-hue.
@@ -172,6 +173,90 @@ html[data-mode="divergent"][data-theme="midnight"] {
   --mode-text: hsl(var(--mode-hue, 200) 95% 78%);
   --mode-fill: hsl(var(--mode-hue, 200) 85% 64%);
   --mode-knob-on: #0F1124;
+}
+
+/* ---------- Autumn themes (each also gets a picture band, see section 7) ---------- */
+
+/* Leafy woods: golden light and orange leaves */
+html[data-mode="divergent"][data-theme="autumn-woods"] {
+  --paper: #FCE3A6;
+  --card: #FFF8E3;
+  --ink: #3B1C05;
+  --text: #371C08;
+  --muted: #6E4012;
+  --slate: #7C3A06;
+  --line: #F1C873;
+  --pine: #9C3E08;
+  --amber: #8A4A00;
+  --amber-soft: #FFE08A;
+  --rose: #A3221A;
+  --rose-soft: #FFE1D6;
+  --on-accent: #FFFFFF;
+  --f-bright: #F59E0B;
+  --f-bright-2: #E4572E;
+  --f-stat-bg: #5B2B06;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #FFE6B8;
+  --f-stat-3: #F0C98A;
+  --scene-bg: #FFD278;
+  /* the golden page is a little darker than the others, so the switch's word gets a deeper shade of its color */
+  --mode-text: color-mix(in srgb, var(--mode-color, #1B4D4A) 84%, black);
+}
+
+/* Sunset study (dark): wood, lamplight and a sunset */
+html[data-mode="divergent"][data-theme="autumn-study"] {
+  color-scheme: dark;
+  --paper: #2B1810;
+  --card: #3A2318;
+  --ink: #FFF1DE;
+  --text: #F5E2CA;
+  --muted: #D6B48F;
+  --slate: #F2B97C;
+  --line: #5A3826;
+  --pine: #F4A340;
+  --amber: #FFC86B;
+  --amber-soft: #4B2C17;
+  --rose: #FF9F88;
+  --rose-soft: #4A1F1A;
+  --on-accent: #2B1810;
+  --f-bright: #F4A340;
+  --f-bright-2: #E5533A;
+  --f-stat-bg: #1B0E08;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #F6DDBF;
+  --f-stat-3: #D9B892;
+  --scene-bg: #3E2216;
+  --mode-text: hsl(var(--mode-hue, 200) 95% 78%);
+  --mode-fill: hsl(var(--mode-hue, 200) 85% 64%);
+  --mode-knob-on: #2B1810;
+}
+
+/* Harvest table (dark): a candlelit dinner in cranberry red and dark orange */
+html[data-mode="divergent"][data-theme="autumn-harvest"] {
+  color-scheme: dark;
+  --paper: #3A0E10;
+  --card: #4D1518;
+  --ink: #FFEDE0;
+  --text: #FBE4D4;
+  --muted: #E9B9A2;
+  --slate: #FFB48A;
+  --line: #6E2A26;
+  --pine: #F08A3C;
+  --amber: #FFC07A;
+  --amber-soft: #5E1F1A;
+  --rose: #FF9CA0;
+  --rose-soft: #5A1A24;
+  --on-accent: #3A0E10;
+  --f-bright: #E85A2A;
+  --f-bright-2: #F59E0B;
+  --f-stat-bg: #260709;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #FFD9C7;
+  --f-stat-3: #EDB49C;
+  --scene-bg: #7A1A17;
+  --mode-text: hsl(var(--mode-hue, 200) 95% 78%);
+  --mode-fill: hsl(var(--mode-hue, 200) 85% 64%);
+  --mode-knob-on: #3A0E10;
 }
 
 /* =====================================================================
@@ -689,7 +774,76 @@ html[data-mode="divergent"][data-motion="lively"] .fun-panel { animation: fun-pa
 }
 
 /* =====================================================================
-   7. SAFETY NETS
+   7. AUTUMN PICTURE BAND  (app/fun/AutumnScene.js draws the pictures)
+   ===================================================================== */
+.fun-scene { display: none; }
+html[data-mode="divergent"][data-theme^="autumn-"] .fun-scene {
+  display: block;
+  position: relative;
+  height: clamp(118px, 13vw, 190px);
+  overflow: hidden;
+  background: var(--scene-bg);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+.fun-scene svg { display: block; width: 100%; height: 100%; }
+
+/* the picture band is the decoration in these themes: no blobs by the heading, and the background doodles become little leaves */
+html[data-mode="divergent"][data-theme^="autumn-"] .hero::before,
+html[data-mode="divergent"][data-theme^="autumn-"] .hero::after,
+html[data-mode="divergent"][data-theme^="autumn-"] .pageblock::before,
+html[data-mode="divergent"][data-theme^="autumn-"] .pageblock::after { display: none; }
+html[data-mode="divergent"][data-motion="lively"][data-theme^="autumn-"] body::before {
+  opacity: 0.1;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='black'%3E%3Cpath transform='translate(60 70) rotate(20)' d='M0 -12 L2.6 -6.2 L7.6 -8.4 L6.2 -2.6 L11.6 -0.8 L6.4 2.6 L7.8 7.4 L2.2 5.2 L0.8 12 L-0.8 12 L-2.2 5.2 L-7.8 7.4 L-6.4 2.6 L-11.6 -0.8 L-6.2 -2.6 L-7.6 -8.4 L-2.6 -6.2 Z'/%3E%3Cpath transform='translate(250 40) rotate(-35)' d='M0 -12 C6.5 -7 7.5 3 0 12 C-7.5 3 -6.5 -7 0 -12 Z'/%3E%3Cpath transform='translate(180 190) rotate(65) scale(1.3)' d='M0 -12 L2.6 -6.2 L7.6 -8.4 L6.2 -2.6 L11.6 -0.8 L6.4 2.6 L7.8 7.4 L2.2 5.2 L0.8 12 L-0.8 12 L-2.2 5.2 L-7.8 7.4 L-6.4 2.6 L-11.6 -0.8 L-6.2 -2.6 L-7.6 -8.4 L-2.6 -6.2 Z'/%3E%3Cpath transform='translate(310 270) rotate(15)' d='M0 -12 C6.5 -7 7.5 3 0 12 C-7.5 3 -6.5 -7 0 -12 Z'/%3E%3Cpath transform='translate(80 300) rotate(-60) scale(0.9)' d='M0 -12 L2.6 -6.2 L7.6 -8.4 L6.2 -2.6 L11.6 -0.8 L6.4 2.6 L7.8 7.4 L2.2 5.2 L0.8 12 L-0.8 12 L-2.2 5.2 L-7.8 7.4 L-6.4 2.6 L-11.6 -0.8 L-6.2 -2.6 L-7.6 -8.4 L-2.6 -6.2 Z'/%3E%3Ccircle cx='300' cy='150' r='5'/%3E%3Cpath d='M296 143 h8 l-1 -4 h-6 z'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='black'%3E%3Cpath transform='translate(60 70) rotate(20)' d='M0 -12 L2.6 -6.2 L7.6 -8.4 L6.2 -2.6 L11.6 -0.8 L6.4 2.6 L7.8 7.4 L2.2 5.2 L0.8 12 L-0.8 12 L-2.2 5.2 L-7.8 7.4 L-6.4 2.6 L-11.6 -0.8 L-6.2 -2.6 L-7.6 -8.4 L-2.6 -6.2 Z'/%3E%3Cpath transform='translate(250 40) rotate(-35)' d='M0 -12 C6.5 -7 7.5 3 0 12 C-7.5 3 -6.5 -7 0 -12 Z'/%3E%3Cpath transform='translate(180 190) rotate(65) scale(1.3)' d='M0 -12 L2.6 -6.2 L7.6 -8.4 L6.2 -2.6 L11.6 -0.8 L6.4 2.6 L7.8 7.4 L2.2 5.2 L0.8 12 L-0.8 12 L-2.2 5.2 L-7.8 7.4 L-6.4 2.6 L-11.6 -0.8 L-6.2 -2.6 L-7.6 -8.4 L-2.6 -6.2 Z'/%3E%3Cpath transform='translate(310 270) rotate(15)' d='M0 -12 C6.5 -7 7.5 3 0 12 C-7.5 3 -6.5 -7 0 -12 Z'/%3E%3Cpath transform='translate(80 300) rotate(-60) scale(0.9)' d='M0 -12 L2.6 -6.2 L7.6 -8.4 L6.2 -2.6 L11.6 -0.8 L6.4 2.6 L7.8 7.4 L2.2 5.2 L0.8 12 L-0.8 12 L-2.2 5.2 L-7.8 7.4 L-6.4 2.6 L-11.6 -0.8 L-6.2 -2.6 L-7.6 -8.4 L-2.6 -6.2 Z'/%3E%3Ccircle cx='300' cy='150' r='5'/%3E%3Cpath d='M296 143 h8 l-1 -4 h-6 z'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 360px 360px;
+  mask-size: 360px 360px;
+}
+
+/* moving parts of the pictures: Lively only */
+.fun-scene .scene-leaf,
+.fun-scene .scene-steam,
+.fun-scene .scene-flame { transform-box: fill-box; transform-origin: center; }
+.fun-scene .scene-flame { transform-origin: 50% 100%; }
+html[data-mode="divergent"][data-motion="lively"] .fun-scene .scene-leaf { animation: scene-fall var(--dur, 10s) linear var(--delay, 0s) infinite; }
+html[data-mode="divergent"][data-motion="lively"] .fun-scene .scene-ray { animation: scene-shimmer 7s ease-in-out infinite alternate; }
+html[data-mode="divergent"][data-motion="lively"] .fun-scene .scene-steam { animation: scene-steam 4.5s ease-in-out infinite; }
+html[data-mode="divergent"][data-motion="lively"] .fun-scene .scene-flame { animation: scene-flicker 1.4s ease-in-out infinite alternate; }
+html[data-mode="divergent"][data-motion="lively"] .fun-scene .scene-twinkle { animation: scene-twinkle 2.6s ease-in-out var(--delay, 0s) infinite alternate; }
+
+@keyframes scene-fall {
+  0% { transform: translate(0, -150px) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(16px, -92px) rotate(70deg); }
+  50% { transform: translate(-12px, -30px) rotate(170deg); }
+  75% { transform: translate(14px, 32px) rotate(260deg); }
+  92% { opacity: 1; }
+  100% { transform: translate(-4px, 92px) rotate(350deg); opacity: 0; }
+}
+@keyframes scene-shimmer { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes scene-steam {
+  0% { transform: translateY(6px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-10px); opacity: 0; }
+}
+@keyframes scene-flicker {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(0.92, 1.08) rotate(-2deg); }
+  70% { transform: scale(1.05, 0.95) rotate(2deg); }
+  100% { transform: scale(0.96, 1.04); }
+}
+@keyframes scene-twinkle { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* the Autumn group in Fun settings */
+.fun-subhead {
+  margin: 14px 0 6px;
+  font: 700 0.9rem/1.2 var(--body);
+  color: var(--ink);
+}
+.fun-swatch--icon { display: grid; place-items: center; }
+
+/* =====================================================================
+   8. SAFETY NETS
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html[data-mode="divergent"] *,
@@ -703,4 +857,5 @@ html[data-mode="divergent"][data-motion="lively"] .fun-panel { animation: fun-pa
   .fun-fx,
   .fun-progress { display: none !important; }
   html[data-mode="divergent"] body::before { display: none; }
+  .fun-scene { display: none !important; }
 }

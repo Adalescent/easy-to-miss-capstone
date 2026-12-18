@@ -6,6 +6,38 @@ import { useFun } from "./FunProvider";
 import { THEMES } from "./prefs";
 import { play, unlockSound } from "./sounds";
 
+const BRIGHT = THEMES.filter((t) => !t.group);
+const AUTUMN = THEMES.filter((t) => t.group === "autumn");
+
+// Little pictures on the autumn theme buttons.
+function ThemeIcon({ name, color }) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      {name === "leaf" ? (
+        <path
+          fill={color}
+          d="M12 2.4 L14.1 7 L18.1 5.3 L17 9.9 L21.3 11.4 L17.1 14.1 L18.2 17.9 L13.8 16.2 L12.6 21.6 H11.4 L10.2 16.2 L5.8 17.9 L6.9 14.1 L2.7 11.4 L7 9.9 L5.9 5.3 L9.9 7 Z"
+        />
+      ) : null}
+      {name === "lamp" ? (
+        <g fill={color}>
+          <path d="M7.5 3.5 H16.5 L19.5 11 H4.5 Z" />
+          <rect x="11" y="11" width="2" height="7" />
+          <rect x="7" y="18" width="10" height="2.6" rx="1.3" />
+        </g>
+      ) : null}
+      {name === "pumpkin" ? (
+        <g fill={color}>
+          <ellipse cx="8.6" cy="14.2" rx="5.2" ry="6.4" />
+          <ellipse cx="15.4" cy="14.2" rx="5.2" ry="6.4" />
+          <ellipse cx="12" cy="14" rx="4" ry="6.8" />
+          <path d="M11.2 7.6 C11 5.6 12 4 13.6 3.4 L14.2 4.6 C13 5.2 12.8 6.4 12.9 7.6 Z" />
+        </g>
+      ) : null}
+    </svg>
+  );
+}
+
 /*
   The floating "Fun settings" button and its panel. Only visible while
   divergent-interactive mode is on (fun.css hides it otherwise).
@@ -77,7 +109,7 @@ export default function FunPanel() {
           <fieldset className="fun-field">
             <legend>Color theme</legend>
             <div className="fun-themes">
-              {THEMES.map((t) => (
+              {BRIGHT.map((t) => (
                 <label className="fun-theme" key={t.id}>
                   <input
                     type="radio"
@@ -102,6 +134,26 @@ export default function FunPanel() {
             <button type="button" className="fun-link" onClick={reroll}>
               Roll a new surprise color
             </button>
+
+            <p className="fun-subhead" id="fun-autumn-label">Autumn</p>
+            <div className="fun-themes" role="group" aria-labelledby="fun-autumn-label">
+              {AUTUMN.map((t) => (
+                <label className="fun-theme" key={t.id}>
+                  <input
+                    type="radio"
+                    name="fun-theme"
+                    value={t.id}
+                    checked={prefs.theme === t.id}
+                    onChange={() => setTheme(t.id)}
+                  />
+                  <span className="fun-swatch fun-swatch--icon" style={{ background: t.from }}>
+                    <ThemeIcon name={t.icon} color={t.to} />
+                  </span>
+                  <span className="fun-theme-name">{t.name}</span>
+                </label>
+              ))}
+            </div>
+            <p className="fun-hint">Each autumn theme adds its own picture under the menu.</p>
           </fieldset>
 
           <fieldset className="fun-field">

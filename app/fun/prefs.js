@@ -13,6 +13,11 @@ export const THEMES = [
   { id: "berry", name: "Berry", from: "#FFE9F4", to: "#FF4DA6" },
   { id: "forest", name: "Forest", from: "#E5F6E7", to: "#2EC866" },
   { id: "midnight", name: "Midnight", from: "#0F1124", to: "#FFD166" },
+  // Autumn themes: each one also shows its own picture under the menu (app/fun/AutumnScene.js).
+  // For these, "from" is the button's background and "to" is the color of its little picture.
+  { id: "autumn-woods", name: "Leafy woods", group: "autumn", icon: "leaf", from: "#FCE09B", to: "#E8620F" },
+  { id: "autumn-study", name: "Sunset study", group: "autumn", icon: "lamp", from: "#2B1810", to: "#F4A340" },
+  { id: "autumn-harvest", name: "Harvest table", group: "autumn", icon: "pumpkin", from: "#A3181C", to: "#F59E0B" },
 ];
 const THEME_IDS = THEMES.map((t) => t.id);
 

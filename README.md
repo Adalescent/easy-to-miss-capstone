@@ -113,6 +113,13 @@ speed) is in `app/components/mode-switch.css`.
 
 - **Look:** a color theme (Surprise, Sunny, Ocean, Berry, Forest or Midnight),
   rounder fonts, soft shapes in the background, bigger and bouncier buttons.
+- **Autumn themes:** three cozy fall themes, each with its own drawn picture in
+  a band under the menu:
+  - **Leafy woods** — oranges and yellows; a sunlit forest with falling leaves.
+  - **Sunset study** — browns, dark oranges and reds; a lamp-lit study with a
+    sunset out the window and leaves falling outside.
+  - **Harvest table** — deep reds and dark oranges; a candlelit table set with
+    pie, bread, apples, corn and pumpkins.
 - **Effects:** sparkles when something is clicked, pages and cards that pop in,
   and a reading-progress bar along the top. These only happen in **Lively**
   motion. **Calm** turns all of them off, and it is switched on automatically
@@ -177,6 +184,15 @@ Two small conventions worth knowing:
 
 To add a color theme, copy one theme block in `app/fun/fun.css`, give it a new
 `data-theme` name, then add one line to `THEMES` in `app/fun/prefs.js`.
+
+The autumn pictures are drawn in code (no image files) in `app/fun/AutumnScene.js`,
+one function per theme (`Woods`, `Study`, `Harvest`). Each is drawn 1600 wide by
+200 tall and trimmed from the sides on phones, so keep the important things in
+the middle (about 480 to 1120 across). Anything with the class `scene-leaf`,
+`scene-flame`, `scene-steam`, `scene-twinkle` or `scene-ray` moves in **Lively**
+and stands still in **Calm**. The band's height and the animations are in
+section 7 of `app/fun/fun.css`. They are original drawings inspired by cozy
+autumn clip-art, not copies of anyone's artwork.
 
 ---
 

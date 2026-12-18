@@ -3,6 +3,7 @@ import "./fun/fun.css";
 import FunProvider from "./fun/FunProvider";
 import FunEffects from "./fun/FunEffects";
 import FunPanel from "./fun/FunPanel";
+import AutumnScene from "./fun/AutumnScene";
 import { BOOT_SCRIPT } from "./fun/prefs";
 import ModeSwitch from "./components/ModeSwitch";
 import Nav from "./components/Nav";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
         <FunProvider>
           <ModeSwitch />
           <Nav />
+          <AutumnScene />
           <main>{children}</main>
           <Footer />
           <FunPanel />
