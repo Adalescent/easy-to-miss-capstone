@@ -1,4 +1,9 @@
 import "./globals.css";
+import "./fun/fun.css";
+import FunProvider from "./fun/FunProvider";
+import FunEffects from "./fun/FunEffects";
+import FunPanel from "./fun/FunPanel";
+import { BOOT_SCRIPT } from "./fun/prefs";
 import ModeSwitch from "./components/ModeSwitch";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -14,12 +19,20 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Restores a returning visitor's fun-mode theme before the first paint (no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body>
-        <ModeSwitch />
-        <Nav />
-        <main>{children}</main>
-        <Footer />
+        <FunProvider>
+          <ModeSwitch />
+          <Nav />
+          <main>{children}</main>
+          <Footer />
+          <FunPanel />
+          <FunEffects />
+        </FunProvider>
       </body>
     </html>
   );

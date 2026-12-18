@@ -1,0 +1,699 @@
+/* =====================================================================
+   DIVERGENT-INTERACTIVE ("fun") MODE
+   ---------------------------------------------------------------------
+   Everything in this file only applies while the switch in the top-right
+   corner is ON, because every rule starts with  html[data-mode="divergent"].
+   With the switch OFF the site looks exactly like globals.css.
+
+   The page also carries these attributes while fun mode is on:
+     data-theme   surprise | sunny | ocean | berry | forest | midnight
+     data-motion  lively | calm     (calm is forced when the device asks for less motion)
+     data-font    readable          (only if the easier-to-read font is on)
+   and two variables: --mode-color (the switch's random color) and --mode-hue.
+
+   TO ADD A THEME: copy one theme block below, give it a new data-theme name,
+   change the colors, then add one line to THEMES in app/fun/prefs.js.
+   Keep text colors dark enough on light backgrounds (or light enough on dark ones).
+   ===================================================================== */
+
+/* ---------- things that only exist in fun mode ---------- */
+.fun-root,
+.fun-fx,
+.fun-progress { display: none; }
+html[data-mode="divergent"] .fun-root { display: block; }
+html[data-mode="divergent"] .fun-fx { display: block; }
+html[data-mode="divergent"] .fun-progress { display: block; }
+.fun-only { display: none; }
+html[data-mode="divergent"] .fun-only { display: inline-block; }
+
+/* =====================================================================
+   1. THEMES  (colors)
+   ===================================================================== */
+
+/* Surprise: built from the random color on the switch */
+html[data-mode="divergent"]:not([data-theme]),
+html[data-mode="divergent"][data-theme="surprise"] {
+  --paper: hsl(var(--mode-hue, 200) 100% 97%);
+  --card: hsl(var(--mode-hue, 200) 100% 99.3%);
+  --ink: hsl(var(--mode-hue, 200) 60% 11%);
+  --text: hsl(var(--mode-hue, 200) 45% 12%);
+  --muted: hsl(var(--mode-hue, 200) 22% 31%);
+  --slate: hsl(var(--mode-hue, 200) 45% 27%);
+  --line: hsl(var(--mode-hue, 200) 70% 86%);
+  --pine: color-mix(in srgb, var(--mode-color, #1B4D4A) 84%, black);
+  --amber: color-mix(in srgb, var(--mode-color, #1B4D4A) 68%, black);
+  --amber-soft: hsl(var(--mode-hue, 200) 100% 90%);
+  --rose: #B3261E;
+  --rose-soft: #FFE3DD;
+  --on-accent: #FFFFFF;
+  --f-bright: hsl(var(--mode-hue, 200) 95% 58%);
+  --f-bright-2: hsl(calc(var(--mode-hue, 200) + 150) 90% 58%);
+  --f-stat-bg: hsl(var(--mode-hue, 200) 55% 15%);
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: hsl(var(--mode-hue, 200) 70% 92%);
+  --f-stat-3: hsl(var(--mode-hue, 200) 45% 80%);
+}
+
+/* Sunny */
+html[data-mode="divergent"][data-theme="sunny"] {
+  --paper: #FFF8DC;
+  --card: #FFFDF2;
+  --ink: #3A2200;
+  --text: #2B1A00;
+  --muted: #6A4B14;
+  --slate: #7A4C00;
+  --line: #F2DE9C;
+  --pine: #B8340A;
+  --amber: #8A5200;
+  --amber-soft: #FFE9A6;
+  --rose: #B3261E;
+  --rose-soft: #FFE3DD;
+  --on-accent: #FFFFFF;
+  --f-bright: #FFB703;
+  --f-bright-2: #FF6B35;
+  --f-stat-bg: #4A2800;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #FFE7B0;
+  --f-stat-3: #F2CF8A;
+}
+
+/* Ocean */
+html[data-mode="divergent"][data-theme="ocean"] {
+  --paper: #E3F4FF;
+  --card: #FAFEFF;
+  --ink: #04283E;
+  --text: #082A3D;
+  --muted: #35607A;
+  --slate: #17607F;
+  --line: #B9DFF3;
+  --pine: #0A6AA1;
+  --amber: #A93A0B;
+  --amber-soft: #FFDCCB;
+  --rose: #B3261E;
+  --rose-soft: #FFE3DD;
+  --on-accent: #FFFFFF;
+  --f-bright: #00B4D8;
+  --f-bright-2: #FF7B54;
+  --f-stat-bg: #05304D;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #CBEBFF;
+  --f-stat-3: #9FD0EC;
+}
+
+/* Berry */
+html[data-mode="divergent"][data-theme="berry"] {
+  --paper: #FFE8F3;
+  --card: #FFFBFD;
+  --ink: #3B0A2B;
+  --text: #34102A;
+  --muted: #7A3A63;
+  --slate: #8E2468;
+  --line: #F5C2DE;
+  --pine: #A3126B;
+  --amber: #5B21B6;
+  --amber-soft: #EBDDFF;
+  --rose: #B42318;
+  --rose-soft: #FFDAD4;
+  --on-accent: #FFFFFF;
+  --f-bright: #FF4DA6;
+  --f-bright-2: #A855F7;
+  --f-stat-bg: #4A0F36;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #FFD6EC;
+  --f-stat-3: #F0A9D0;
+}
+
+/* Forest */
+html[data-mode="divergent"][data-theme="forest"] {
+  --paper: #E6F6E8;
+  --card: #FAFFFA;
+  --ink: #0C3317;
+  --text: #10301A;
+  --muted: #3B6747;
+  --slate: #1F6B36;
+  --line: #BCE3C3;
+  --pine: #15703A;
+  --amber: #86500A;
+  --amber-soft: #FFEFB3;
+  --rose: #B3261E;
+  --rose-soft: #FFE3DD;
+  --on-accent: #FFFFFF;
+  --f-bright: #2EC866;
+  --f-bright-2: #FFC53D;
+  --f-stat-bg: #0F3D1F;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #D3F2DA;
+  --f-stat-3: #9FD3AB;
+}
+
+/* Midnight (dark) */
+html[data-mode="divergent"][data-theme="midnight"] {
+  color-scheme: dark;
+  --paper: #0F1124;
+  --card: #191C38;
+  --ink: #F4F1FF;
+  --text: #E6E8FF;
+  --muted: #A9AFD9;
+  --slate: #9FA8F0;
+  --line: #343972;
+  --pine: #8CB4FF;
+  --amber: #FFD166;
+  --amber-soft: #3A3470;
+  --rose: #FF9CA8;
+  --rose-soft: #3D2040;
+  --on-accent: #0F1124;
+  --f-bright: #FFD166;
+  --f-bright-2: #6EE7C8;
+  --f-stat-bg: #232759;
+  --f-stat-1: #FFFFFF;
+  --f-stat-2: #D5D9FF;
+  --f-stat-3: #B1B8EE;
+  /* the switch itself keeps the random color, just a lighter shade so it shows on dark */
+  --mode-text: hsl(var(--mode-hue, 200) 95% 78%);
+  --mode-fill: hsl(var(--mode-hue, 200) 85% 64%);
+  --mode-knob-on: #0F1124;
+}
+
+/* =====================================================================
+   2. SHARED LOOK  (shapes, fonts, shadows, derived colors)
+   ===================================================================== */
+html[data-mode="divergent"] {
+  --radius: 22px;
+  --display: "Fredoka", "Trebuchet MS", ui-rounded, "Segoe UI", system-ui, sans-serif;
+
+  /* colors worked out from the theme so every theme gets them for free */
+  --f-pine-deep: color-mix(in srgb, var(--pine) 60%, black);
+  --f-edge: color-mix(in srgb, var(--pine) 26%, var(--line));
+  --f-header: color-mix(in srgb, var(--paper) 88%, transparent);
+  --f-hover: color-mix(in srgb, var(--pine) 14%, var(--card));
+  --f-tag: color-mix(in srgb, var(--pine) 12%, var(--card));
+  --f-sunken: color-mix(in srgb, var(--pine) 5%, var(--card));
+  --f-footer: color-mix(in srgb, var(--pine) 9%, var(--paper));
+  --f-off: color-mix(in srgb, var(--text) 42%, var(--card));
+  --f-help-border: color-mix(in srgb, var(--rose) 38%, var(--rose-soft));
+  --f-note-border: color-mix(in srgb, var(--amber) 38%, var(--amber-soft));
+  --shadow: 0 3px 0 var(--f-edge), 0 16px 28px -16px rgba(0, 0, 0, 0.3);
+
+  /* the switch's grayed-out label */
+  --mode-gray: color-mix(in srgb, var(--text) 72%, var(--paper));
+}
+
+/* easier-to-read font option */
+html[data-mode="divergent"][data-font="readable"] {
+  --display: "Lexend", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html[data-mode="divergent"][data-font="readable"] body {
+  font-size: 18px;
+  line-height: 1.85;
+  letter-spacing: 0.012em;
+  word-spacing: 0.08em;
+}
+/* keep the corner switch the same size so it always fits on small phones */
+html[data-mode="divergent"][data-font="readable"] .mode-switch {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+html[data-mode="divergent"] h1,
+html[data-mode="divergent"] h2,
+html[data-mode="divergent"] h3,
+html[data-mode="divergent"] h4 { letter-spacing: 0; }
+
+html[data-mode="divergent"] a:hover { color: var(--amber); }
+
+/* a soft, doodle-y background (lively only; Calm keeps the page plain) */
+html[data-mode="divergent"][data-motion="lively"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--f-bright);
+  opacity: 0.07;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='40' cy='46' r='10'/%3E%3Cpath d='M262 30v20M252 40h20'/%3E%3Cpath d='M100 130q9-12 18 0t18 0t18 0'/%3E%3Cpath d='M236 196l9 16h-18z'/%3E%3Cpath d='M30 232q9-12 18 0t18 0'/%3E%3Cpath d='M168 292l7 7m0-7l-7 7'/%3E%3Ccircle cx='196' cy='60' r='4'/%3E%3Ccircle cx='292' cy='140' r='7'/%3E%3C/g%3E%3Cpath fill='black' d='M150 190l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath fill='black' d='M52 140l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='40' cy='46' r='10'/%3E%3Cpath d='M262 30v20M252 40h20'/%3E%3Cpath d='M100 130q9-12 18 0t18 0t18 0'/%3E%3Cpath d='M236 196l9 16h-18z'/%3E%3Cpath d='M30 232q9-12 18 0t18 0'/%3E%3Cpath d='M168 292l7 7m0-7l-7 7'/%3E%3Ccircle cx='196' cy='60' r='4'/%3E%3Ccircle cx='292' cy='140' r='7'/%3E%3C/g%3E%3Cpath fill='black' d='M150 190l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath fill='black' d='M52 140l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 320px 320px;
+  mask-size: 320px 320px;
+}
+
+/* =====================================================================
+   3. PAGE PARTS
+   ===================================================================== */
+
+/* header + nav */
+html[data-mode="divergent"] .site-header {
+  background: var(--f-header);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--f-bright), var(--f-bright-2), var(--f-bright)) 1;
+}
+html[data-mode="divergent"] .brand-mark { font-weight: 700; }
+html[data-mode="divergent"] .nav-links a { font-weight: 600; transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s ease; }
+html[data-mode="divergent"] .nav-links a:hover { color: var(--ink); background: var(--f-hover); }
+html[data-mode="divergent"] .nav-links a.active,
+html[data-mode="divergent"] .nav-links a.active:hover { color: var(--on-accent); background: var(--pine); }
+
+/* hero + page headers */
+html[data-mode="divergent"] .eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+html[data-mode="divergent"] .mark {
+  border-bottom: 0;
+  padding-bottom: 0;
+  text-decoration: underline wavy var(--f-bright-2);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+/* in big headings there is room for a bolder, lower wave */
+html[data-mode="divergent"] h1 .mark,
+html[data-mode="divergent"] h2 .mark {
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+html[data-mode="divergent"] .hero h1 { max-width: 20ch; }
+html[data-mode="divergent"] .section-label { color: var(--slate); }
+html[data-mode="divergent"] .rule {
+  height: 8px;
+  background: radial-gradient(circle at 4px 4px, var(--f-bright) 2.6px, transparent 3.2px) 0 0 / 16px 8px repeat-x;
+}
+
+/* big friendly blobs beside the first heading (lively only, and only on wide screens
+   so they never sit behind a line of text) */
+@media (min-width: 1101px) {
+  html[data-mode="divergent"][data-motion="lively"] .hero,
+  html[data-mode="divergent"][data-motion="lively"] .pageblock { position: relative; }
+  html[data-mode="divergent"][data-motion="lively"] .hero::before,
+  html[data-mode="divergent"][data-motion="lively"] .pageblock::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 3%;
+    top: 24px;
+    width: 220px;
+    height: 220px;
+    border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%;
+    background: var(--f-bright);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  html[data-mode="divergent"][data-motion="lively"] .hero::after,
+  html[data-mode="divergent"][data-motion="lively"] .pageblock::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 17%;
+    top: 150px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50% 50% 42% 58% / 56% 44% 56% 44%;
+    background: var(--f-bright-2);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+}
+
+/* stat band */
+html[data-mode="divergent"] .stat {
+  background: var(--f-stat-bg);
+  color: var(--f-stat-2);
+  border-bottom: 6px solid var(--f-bright);
+}
+html[data-mode="divergent"] .stat .num { color: var(--f-stat-1); }
+html[data-mode="divergent"] .stat .cap { color: var(--f-stat-2); }
+html[data-mode="divergent"] .stat .src { color: var(--f-stat-3); }
+
+/* cards, entries, callouts, steps */
+html[data-mode="divergent"] .card,
+html[data-mode="divergent"] .entry,
+html[data-mode="divergent"] .steps li,
+html[data-mode="divergent"] .survey-card { border-width: 2px; }
+html[data-mode="divergent"] .card-link { transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s ease; }
+html[data-mode="divergent"] .card-link:hover { box-shadow: 0 6px 0 var(--f-edge), 0 20px 32px -16px rgba(0, 0, 0, 0.35); }
+html[data-mode="divergent"] .card .go { color: var(--pine); }
+html[data-mode="divergent"] .entry .tag { background: var(--f-tag); color: var(--slate); }
+html[data-mode="divergent"] .block-label { color: var(--amber); }
+html[data-mode="divergent"] .block-label.rose { color: var(--rose); }
+html[data-mode="divergent"] .signs li::before {
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--f-bright);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+html[data-mode="divergent"] .callout { border-width: 2px; }
+html[data-mode="divergent"] .callout.help { border-color: var(--f-help-border); border-left: 8px solid var(--rose); }
+html[data-mode="divergent"] .callout.note { border-color: var(--f-note-border); border-left: 8px solid var(--f-bright-2); }
+html[data-mode="divergent"] .steps li::before {
+  background: var(--pine);
+  color: var(--on-accent);
+  border-radius: 12px;
+}
+html[data-mode="divergent"] .src-group h3 { color: var(--pine); }
+
+/* footer (extra room at the bottom so the settings button never covers the disclaimer) */
+html[data-mode="divergent"] .site-footer {
+  background: var(--f-footer);
+  border-top: 3px solid var(--line);
+  padding-bottom: 96px;
+}
+
+/* ---------- survey page ---------- */
+html[data-mode="divergent"] .survey-card .entry { background: var(--f-sunken); }
+html[data-mode="divergent"] .progress-bar { height: 12px; border: 2px solid var(--line); background: var(--card); }
+html[data-mode="divergent"] .progress-fill { background: linear-gradient(90deg, var(--f-bright), var(--f-bright-2)); }
+html[data-mode="divergent"] .opt {
+  border-width: 2px;
+  border-radius: 16px;
+  background: var(--card);
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.12s ease, border-color 0.12s ease;
+}
+html[data-mode="divergent"] .opt:hover { background: var(--f-hover); }
+html[data-mode="divergent"] .opt.on { background: var(--amber-soft); border-color: var(--amber); color: var(--ink); }
+html[data-mode="divergent"] .btn {
+  border-width: 2px;
+  border-bottom-width: 4px;
+  padding: 10px 22px 9px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.12s ease;
+}
+html[data-mode="divergent"] .btn:hover:not(:disabled) { background: var(--f-hover); color: var(--ink); }
+html[data-mode="divergent"] .btn.primary { background: var(--pine); border-color: var(--f-pine-deep); color: var(--on-accent); }
+html[data-mode="divergent"] .btn.primary:hover:not(:disabled) { background: var(--pine); color: var(--on-accent); filter: brightness(1.07); }
+html[data-mode="divergent"] .chip { background: var(--f-tag); color: var(--pine); }
+html[data-mode="divergent"] .chip:hover { background: var(--amber-soft); color: var(--ink); }
+html[data-mode="divergent"] .survey-care { border-color: var(--f-help-border); }
+
+/* =====================================================================
+   4. LIVELY-ONLY MOTION  (Calm and "reduce motion" skip all of this)
+   ===================================================================== */
+html[data-mode="divergent"][data-motion="lively"] .card-link:hover { transform: translateY(-5px) rotate(-0.6deg); }
+html[data-mode="divergent"][data-motion="lively"] .nav-links a:hover { transform: translateY(-2px) scale(1.05); }
+html[data-mode="divergent"][data-motion="lively"] .opt:hover { transform: translateY(-2px); }
+html[data-mode="divergent"][data-motion="lively"] .opt:active { transform: scale(0.97); }
+html[data-mode="divergent"][data-motion="lively"] .opt.on { animation: fun-boing 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+html[data-mode="divergent"][data-motion="lively"] .btn:hover:not(:disabled) { transform: translateY(-2px); }
+html[data-mode="divergent"][data-motion="lively"] .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; padding-bottom: 11px; }
+html[data-mode="divergent"][data-motion="lively"] .steps li::before { transform: rotate(-6deg); }
+html[data-mode="divergent"][data-motion="lively"] .stat { transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
+html[data-mode="divergent"][data-motion="lively"] .stat:hover { transform: translateY(-4px) rotate(0.5deg); }
+
+/* a page "arrives" when you change pages */
+html[data-mode="divergent"][data-motion="lively"] .page-enter { animation: fun-page-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+
+/* cards pop in as you scroll down to them (added and removed by FunEffects.js) */
+html[data-mode="divergent"][data-motion="lively"] .fun-reveal { opacity: 0; transform: translateY(26px) scale(0.96); }
+html[data-mode="divergent"][data-motion="lively"] .fun-reveal.fun-in { animation: fun-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+
+/* turning the mode on or switching theme fades the colors instead of snapping */
+html[data-mode="divergent"][data-motion="lively"] body,
+html[data-mode="divergent"][data-motion="lively"] .card,
+html[data-mode="divergent"][data-motion="lively"] .entry,
+html[data-mode="divergent"][data-motion="lively"] .site-header,
+html[data-mode="divergent"][data-motion="lively"] .site-footer { transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease; }
+
+@keyframes fun-page-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fun-pop { from { opacity: 0; transform: translateY(26px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes fun-boing { 0% { transform: scale(0.94); } 60% { transform: scale(1.05); } 100% { transform: none; } }
+@keyframes fun-spark {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes fun-panel-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+
+/* =====================================================================
+   5. CLICK SPARKLES AND THE READING-PROGRESS BAR
+   ===================================================================== */
+html[data-mode="divergent"] .fun-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fun-spark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: fun-spark 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+html[data-mode="divergent"] .fun-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  z-index: 60;
+  pointer-events: none;
+}
+.fun-progress-bar {
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--f-bright), var(--f-bright-2));
+  border-radius: 0 6px 6px 0;
+}
+
+/* =====================================================================
+   6. THE "FUN SETTINGS" BUTTON AND PANEL
+   ===================================================================== */
+.fun-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 11px 18px 9px 14px;
+  border: 0;
+  border-bottom: 4px solid var(--f-pine-deep);
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--on-accent);
+  font: 700 0.92rem/1 var(--body);
+  cursor: pointer;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.fun-fab:hover { filter: brightness(1.07); }
+html[data-mode="divergent"][data-motion="lively"] .fun-fab:hover { transform: translateY(-2px); }
+.fun-fab:active { transform: translateY(2px); border-bottom-width: 2px; padding-bottom: 11px; }
+.fun-fab[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--pine); }
+
+.fun-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 78px;
+  z-index: 71;
+  width: min(360px, calc(100vw - 36px));
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  padding: 18px 18px 14px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  box-shadow: 0 3px 0 var(--f-edge), 0 26px 60px -18px rgba(0, 0, 0, 0.5);
+}
+.fun-panel:focus { outline: none; }
+html[data-mode="divergent"][data-motion="lively"] .fun-panel { animation: fun-panel-in 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+
+.fun-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.fun-panel-head h2 { margin: 0; font-size: 1.35rem; }
+.fun-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.fun-close:hover { background: var(--f-hover); }
+
+.fun-field { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+.fun-field legend {
+  padding: 0;
+  margin: 0 0 8px;
+  font: 700 0.76rem/1.2 var(--body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+/* theme swatches */
+.fun-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fun-theme {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 7px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.fun-theme:hover { background: var(--f-hover); }
+.fun-theme input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fun-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 2px var(--f-off);
+}
+.fun-theme input:checked + .fun-swatch { box-shadow: 0 0 0 3px var(--pine); }
+.fun-theme:has(input:checked) { border-color: var(--pine); background: var(--f-hover); }
+.fun-theme input:focus-visible + .fun-swatch { outline: 3px solid var(--amber); outline-offset: 3px; }
+.fun-theme-name { font: 600 0.8rem/1.1 var(--body); color: var(--text); }
+
+/* Calm / Lively */
+.fun-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--f-sunken);
+}
+.fun-seg label { position: relative; display: block; text-align: center; }
+.fun-seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fun-seg span {
+  display: block;
+  padding: 8px 6px;
+  border-radius: 999px;
+  font: 700 0.9rem/1.1 var(--body);
+  color: var(--ink);
+}
+.fun-seg input:checked + span { background: var(--pine); color: var(--on-accent); }
+.fun-seg input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+.fun-seg input:disabled { cursor: not-allowed; }
+
+/* on/off toggles */
+.fun-toggle { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; cursor: pointer; }
+.fun-toggle input {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fun-toggle-track {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--f-off);
+  transition: background-color 0.2s ease;
+}
+.fun-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.fun-toggle input:checked + .fun-toggle-track { background: var(--pine); }
+.fun-toggle input:checked + .fun-toggle-track .fun-toggle-knob { transform: translateX(20px); }
+.fun-toggle input:focus-visible + .fun-toggle-track { outline: 3px solid var(--amber); outline-offset: 3px; }
+.fun-toggle-text { font: 700 0.95rem/1.3 var(--body); color: var(--ink); }
+.fun-toggle-text small { display: block; margin-top: 2px; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+
+.fun-link {
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: 700 0.88rem/1.2 var(--body);
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.fun-link:hover { color: var(--amber); }
+.fun-hint { margin: 8px 0 0; font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+.fun-actions { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 2px dashed var(--line); padding-top: 10px; }
+.fun-actions .fun-hint { margin: 0; }
+
+@media (max-width: 480px) {
+  .fun-fab { right: 14px; bottom: 14px; padding: 14px 14px 12px; }
+  .fun-fab:active { padding-bottom: 14px; }
+  .fun-fab-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .fun-panel { right: 12px; bottom: 74px; width: calc(100vw - 24px); }
+}
+
+/* =====================================================================
+   7. SAFETY NETS
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mode="divergent"] *,
+  html[data-mode="divergent"] *::before,
+  html[data-mode="divergent"] *::after { animation: none !important; }
+  .fun-reveal { opacity: 1 !important; transform: none !important; }
+}
+
+@media print {
+  .fun-root,
+  .fun-fx,
+  .fun-progress { display: none !important; }
+  html[data-mode="divergent"] body::before { display: none; }
+}

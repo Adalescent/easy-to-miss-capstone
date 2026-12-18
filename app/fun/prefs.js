@@ -1,0 +1,90 @@
+// Settings for divergent-interactive ("fun") mode.
+//
+// They are saved in this browser only (localStorage) and never sent anywhere.
+// The tiny BOOT_SCRIPT at the bottom runs before the page is painted, so a
+// returning visitor never sees a flash of the plain site before their theme.
+
+export const STORAGE_KEY = "etm-fun-v1";
+
+export const THEMES = [
+  { id: "surprise", name: "Surprise", from: "#FF5E7E", to: "#3EA8FF" },
+  { id: "sunny", name: "Sunny", from: "#FFF5CF", to: "#FFB703" },
+  { id: "ocean", name: "Ocean", from: "#E4F4FF", to: "#00B4D8" },
+  { id: "berry", name: "Berry", from: "#FFE9F4", to: "#FF4DA6" },
+  { id: "forest", name: "Forest", from: "#E5F6E7", to: "#2EC866" },
+  { id: "midnight", name: "Midnight", from: "#0F1124", to: "#FFD166" },
+];
+const THEME_IDS = THEMES.map((t) => t.id);
+
+export const DEFAULTS = {
+  on: false, // the switch in the top-right corner
+  hue: null, // hue of the current random color
+  color: null, // the random color itself (readable on light pages)
+  theme: "surprise",
+  sound: false, // sound effects are OFF until someone turns them on
+  motion: "lively", // "lively" or "calm"
+  font: false, // easier-to-read font
+};
+
+// Fonts used only while fun mode is on.
+export const FONT_URL =
+  "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@400;500;600&display=swap";
+
+export function loadPrefs() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    const prefs = {
+      on: s.on === true && typeof s.color === "string" && typeof s.hue === "number",
+      hue: typeof s.hue === "number" ? s.hue : null,
+      color: typeof s.color === "string" ? s.color : null,
+      theme: THEME_IDS.includes(s.theme) ? s.theme : DEFAULTS.theme,
+      sound: s.sound === true,
+      motion: s.motion === "calm" ? "calm" : "lively",
+      font: s.font === true,
+    };
+    return prefs;
+  } catch (e) {
+    return null; // storage blocked or damaged: just use the defaults
+  }
+}
+
+export function savePrefs(prefs) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+  } catch (e) {
+    /* storage blocked: settings simply last until the page is closed */
+  }
+}
+
+function ensureFonts() {
+  if (document.getElementById("etm-fun-fonts")) return;
+  const link = document.createElement("link");
+  link.id = "etm-fun-fonts";
+  link.rel = "stylesheet";
+  link.href = FONT_URL;
+  document.head.appendChild(link);
+}
+
+// Copies the settings onto <html> so the stylesheet (fun.css) can react to them.
+export function applyPrefs(prefs, reducedMotion) {
+  const root = document.documentElement;
+  if (prefs.on && prefs.color) {
+    root.setAttribute("data-mode", "divergent");
+    root.setAttribute("data-theme", prefs.theme);
+    root.setAttribute("data-motion", reducedMotion ? "calm" : prefs.motion);
+    if (prefs.font) root.setAttribute("data-font", "readable");
+    else root.removeAttribute("data-font");
+    root.style.setProperty("--mode-color", prefs.color);
+    root.style.setProperty("--mode-hue", String(prefs.hue));
+    ensureFonts();
+  } else {
+    ["data-mode", "data-theme", "data-motion", "data-font"].forEach((a) => root.removeAttribute(a));
+  }
+}
+
+// Runs in <head> before the first paint. Keep it small and dependency free.
+export const BOOT_SCRIPT = `(function(){try{var s=JSON.parse(localStorage.getItem("${STORAGE_KEY}")||"null");if(!s||s.on!==true||typeof s.color!=="string"||typeof s.hue!=="number")return;var r=document.documentElement;var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;r.setAttribute("data-mode","divergent");r.setAttribute("data-theme",${JSON.stringify(
+  THEME_IDS
+)}.indexOf(s.theme)>-1?s.theme:"surprise");r.setAttribute("data-motion",calm||s.motion==="calm"?"calm":"lively");if(s.font===true)r.setAttribute("data-font","readable");r.style.setProperty("--mode-color",s.color);r.style.setProperty("--mode-hue",String(s.hue));var l=document.createElement("link");l.id="etm-fun-fonts";l.rel="stylesheet";l.href="${FONT_URL}";document.head.appendChild(l)}catch(e){}})();`;
