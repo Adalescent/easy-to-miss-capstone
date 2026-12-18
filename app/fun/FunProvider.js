@@ -80,7 +80,7 @@ export default function FunProvider({ children }) {
   }, [update]);
 
   const reset = useCallback(() => {
-    update({ theme: DEFAULTS.theme, sound: DEFAULTS.sound, motion: DEFAULTS.motion, font: DEFAULTS.font });
+    update({ theme: DEFAULTS.theme, sound: DEFAULTS.sound, motion: DEFAULTS.motion, font: DEFAULTS.font, stickers: DEFAULTS.stickers });
   }, [update]);
 
   const value = useMemo(
@@ -93,6 +93,7 @@ export default function FunProvider({ children }) {
       setSound: (sound) => update({ sound }),
       setMotion: (motion) => update({ motion }),
       setFont: (font) => update({ font }),
+      setStickers: (stickers) => update({ stickers }),
       reroll,
       reset,
     }),

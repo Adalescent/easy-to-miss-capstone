@@ -327,7 +327,7 @@ html[data-mode="divergent"][data-motion="lively"] body::before {
    and of the floating "Fun settings" button. */
 html[data-mode="divergent"] { scroll-padding-bottom: 88px; }
 @media (min-width: 861px) {
-  html[data-mode="divergent"] { scroll-padding-top: 120px; }
+  html[data-mode="divergent"] { scroll-padding-top: calc(var(--etm-header-h, 104px) + 40px); /* extra room: pages slide up a little as they arrive */ }
 }
 
 /* =====================================================================
@@ -341,6 +341,10 @@ html[data-mode="divergent"] .site-header {
   border-image: linear-gradient(90deg, var(--f-bright), var(--f-bright-2), var(--f-bright)) 1;
 }
 html[data-mode="divergent"] .brand-mark { font-weight: 700; }
+/* a little tighter than the plain site so all seven tabs fit on one line beside the name */
+html[data-mode="divergent"] .nav { gap: 14px; }
+html[data-mode="divergent"] .brand-sub { letter-spacing: 0.08em; }
+html[data-mode="divergent"] .nav-links a { padding: 7px 10px; }
 html[data-mode="divergent"] .nav-links a { font-weight: 600; transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s ease; }
 html[data-mode="divergent"] .nav-links a:hover { color: var(--ink); background: var(--f-hover); }
 html[data-mode="divergent"] .nav-links a.active,

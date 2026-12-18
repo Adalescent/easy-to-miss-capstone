@@ -46,6 +46,20 @@ export default function FunEffects() {
   const sound = on && prefs.sound;
   const lively = on && motion === "lively";
   const fxRef = useRef(null);
+
+  // Keep track of how tall the sticky menu is (it can wrap onto two lines), so links to a spot
+  // on a page land just below it in fun mode (fun.css uses --etm-header-h).
+  useEffect(() => {
+    if (!on) return undefined;
+    const header = document.querySelector(".site-header");
+    if (!header || typeof ResizeObserver === "undefined") return undefined;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty("--etm-header-h", `${Math.round(header.getBoundingClientRect().height)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(header);
+    return () => { ro.disconnect(); root.style.removeProperty("--etm-header-h"); };
+  }, [on]);
   const barRef = useRef(null);
   const firstPath = useRef(true);
 

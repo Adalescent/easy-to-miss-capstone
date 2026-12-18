@@ -8,6 +8,7 @@ const links = [
   { href: "/information", label: "Information" },
   { href: "/medical-and-insurance", label: "Medical & Insurance" },
   { href: "/survey", label: "Survey" },
+  { href: "/experiences", label: "Experiences" },
   { href: "/sources", label: "Sources" },
   { href: "/play", label: "Play", funOnly: true }, // only shows in divergent-interactive mode
 ];

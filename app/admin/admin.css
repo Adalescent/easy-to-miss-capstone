@@ -1,0 +1,23 @@
+/* The site owner's page. Plain and practical. */
+.adm { max-width: 900px; }
+.adm h1 { font-size: 2rem; margin-bottom: 6px; }
+.adm-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 18px; }
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 22px; }
+.adm-tabs button {
+  font: inherit; font-weight: 600; font-size: 0.92rem; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+}
+.adm-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.adm-count { display: inline-block; min-width: 1.6em; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--rose); color: #fff; font-size: 0.8rem; }
+.adm-list { display: grid; gap: 14px; }
+.adm-item { padding: 16px 18px; }
+.adm-item h3 { font-family: var(--body); font-size: 1rem; margin: 0 0 4px; }
+.card .adm-meta, .adm-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+.adm-text { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; max-height: 16rem; overflow-y: auto; margin: 8px 0; font-size: 0.95rem; }
+.adm-label { font-weight: 700; font-size: 0.85rem; color: var(--ink); margin: 10px 0 2px; }
+.adm-pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--amber-soft); color: var(--ink); margin-right: 6px; }
+.adm-pill.is-red { background: var(--rose-soft); }
+.adm-shot { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; }
+.adm-empty { color: var(--muted); }
+.adm-login { max-width: 420px; }
+.adm-login input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); }

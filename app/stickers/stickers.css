@@ -1,0 +1,71 @@
+/* Clickable stickers (fun mode only; see StickerLayer.js). */
+html[data-mode="divergent"] body { position: relative; }
+html:not([data-mode="divergent"]) .sticker-margins,
+html:not([data-mode="divergent"]) .sticker-shelf,
+html[data-stickers="off"] .sticker-margins,
+html[data-stickers="off"] .sticker-shelf { display: none !important; }
+
+.sticker {
+  --size: 84px;
+  --tilt: 0deg;
+  position: relative;
+  width: var(--size); height: var(--size); padding: 0; border: 0; background: none; cursor: pointer;
+  transform: rotate(var(--tilt));
+  -webkit-tap-highlight-color: transparent;
+}
+.sticker-inner { display: block; width: 100%; height: 100%; transition: transform 0.15s ease; }
+.sticker .sticker-art {
+  width: 100%; height: 100%; overflow: visible;
+  /* the white die-cut edge and a soft shadow, like a real sticker */
+  filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)
+    drop-shadow(0 4px 5px rgba(40, 20, 0, 0.28));
+}
+.sticker:hover .sticker-inner { transform: scale(1.06); }
+.sticker:focus-visible { outline: 3px solid var(--pine); outline-offset: 6px; border-radius: 50%; }
+.sticker-word {
+  position: absolute; left: 50%; top: -6px; transform: translate(-50%, -100%);
+  font: 700 0.85rem/1 var(--display); white-space: nowrap; pointer-events: none;
+  background: var(--card); color: var(--ink); border: 2px solid var(--f-bright, var(--line));
+  padding: 5px 10px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* wide screens: in the empty space beside the page */
+.sticker-margins { position: absolute; inset: 0 0 auto 0; height: 0; z-index: 2; pointer-events: none; }
+.sticker-margins .sticker { position: absolute; pointer-events: auto; }
+.sticker-margins .sticker.is-left { left: calc((100% - var(--wrap)) / 4 - var(--size) / 2 + var(--nudge, 0px)); }
+.sticker-margins .sticker.is-right { right: calc((100% - var(--wrap)) / 4 - var(--size) / 2 - var(--nudge, 0px)); }
+@media (max-width: 1299px) { .sticker-margins { display: none; } }
+
+/* phones and tablets: a shelf above the footer */
+.sticker-shelf { padding: 26px 0 18px; }
+.sticker-shelf-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px; padding-top: 14px; }
+@media (min-width: 1300px) { .sticker-shelf { display: none; } }
+
+/* what each sticker does when clicked (Lively only; Calm just shows the word) */
+html[data-motion="lively"] .sticker.is-playing .sticker-inner { animation: st-hop 0.7s cubic-bezier(.3, 1.6, .5, 1); }
+html[data-motion="lively"] .sticker.st-wiggle .sticker-inner { animation: st-wiggle 0.8s ease-in-out; }
+html[data-motion="lively"] .sticker.st-spin .sticker-inner { animation: st-spin 0.9s cubic-bezier(.3, 1.3, .5, 1); }
+html[data-motion="lively"] .sticker.st-squish .sticker-inner { animation: st-squish 0.6s ease; }
+html[data-motion="lively"] .sticker.st-roll .sticker-inner { animation: st-roll 1s cubic-bezier(.4, 1.4, .5, 1); }
+html[data-motion="lively"] .sticker.st-zzz .sticker-inner { animation: st-breathe 1.3s ease-in-out; }
+html[data-motion="lively"] .sticker.st-buzz .sticker-inner { animation: st-buzz 1.2s ease-in-out; }
+html[data-motion="lively"] .sticker.st-flicker .sticker-inner { animation: st-hop 0.7s ease; }
+html[data-motion="lively"] .sticker.st-flicker .st-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: st-flame 0.25s ease-in-out 5 alternate; }
+.sticker.st-flicker .st-glow { opacity: 0.9; }
+html[data-motion="lively"] .sticker.is-playing .sticker-word { animation: st-word 1.4s ease forwards; }
+html[data-motion="calm"] .sticker:hover .sticker-inner { transform: none; }
+
+@keyframes st-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-18px) scale(1.06); } 70% { transform: translateY(0) scale(0.96, 1.04); } 100% { transform: none; } }
+@keyframes st-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+@keyframes st-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes st-squish { 0%, 100% { transform: none; } 30% { transform: scale(1.18, 0.8); } 60% { transform: scale(0.9, 1.1); } }
+@keyframes st-roll { 0% { transform: none; } 45% { transform: translateX(24px) rotate(120deg); } 100% { transform: none; } }
+@keyframes st-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.08); } }
+@keyframes st-buzz { 0% { transform: none; } 25% { transform: translate(14px, -12px) rotate(10deg); } 50% { transform: translate(-12px, -18px) rotate(-10deg); } 75% { transform: translate(8px, -6px) rotate(6deg); } 100% { transform: none; } }
+@keyframes st-flame { from { transform: scale(1, 1); } to { transform: scale(0.8, 1.25); } }
+@keyframes st-word { 0% { opacity: 0; transform: translate(-50%, -60%); } 15% { opacity: 1; transform: translate(-50%, -100%); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -150%); } }
+
+@media print { .sticker-margins, .sticker-shelf { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .sticker .sticker-inner, .sticker .st-flame, .sticker-word { animation: none !important; }
+}

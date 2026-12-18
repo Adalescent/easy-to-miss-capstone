@@ -5,15 +5,16 @@ Capstone informational website by **Nykayla Boyer Moore**. Built with
 
 Live site: <https://easy-to-miss-capstone.vercel.app>
 
-Five pages, matching the website plan from the capstone:
+Six pages, matching the website plan from the capstone:
 
 - **Home** — the problem, key statistics, and a guide to the site
 - **Information** — a field guide of overlooked signs behind common conditions
 - **Medical & Insurance** — how evaluation and coverage work, plus steps to get help
 - **Survey** — a private habit check-in (17 questions in 6 areas) plus the capstone's Google Form
+- **Experiences** — visitors share their own experiences under safe-for-school usernames (see section 4)
 - **Sources** — grouped APA references with links
 
-There is also a sixth page, **Play** (four short mini-games). It only appears
+There is also a seventh page, **Play** (four short mini-games). It only appears
 while the top-right switch is set to **divergent-interactive** (see "Fun mode"
 below); in **typical-basic** it is hidden and the site looks the way it always did.
 
@@ -127,8 +128,13 @@ speed) is in `app/components/mode-switch.css`.
 - **Sound:** soft blips and whooshes (made by the browser, no sound files).
   **Sound is off by default** and only plays after a visitor turns it on in
   Fun settings, because sudden sound can be hard on some people.
+- **Stickers:** clickable fall stickers (a fox, pumpkin, acorn, sunflower,
+  cinnamon roll and more) beside the page on wide screens, and on a little shelf
+  above the footer on phones. Each one moves and says a word when tapped. They
+  are original drawings in `app/stickers/art.js`; the placement is in
+  `app/stickers/StickerLayer.js`.
 - **Fun settings** (the button at the bottom right): theme, Calm or Lively,
-  sound on/off, an easier-to-read font, and **Reset these**.
+  sound on/off, an easier-to-read font, stickers on/off, and **Reset these**.
 - **Play page:** four mini-games (below).
 
 Fun mode remembers the visitor's choices **on their own device only** (in the
@@ -196,7 +202,75 @@ autumn clip-art, not copies of anyone's artwork.
 
 ---
 
-## 4. Before you submit — quick checklist
+## 4. The Experiences page (posts, replies, rules, admin)
+
+Visitors can share what living with an easy-to-miss condition has been like.
+
+**How it works for visitors**
+
+- Before posting, replying, reacting or reporting, they read the community rules
+  and tick "I've read the rules, I'm 13 or older, and I agree".
+- They pick a safe-for-school username (letters, numbers and `_ . $ -`), or leave
+  it empty and get `User_` plus a number. Usernames are unique, and names with cuss
+  words, slurs, explicit or violent words, hateful people, or anything that looks
+  like the site owner are refused.
+- Posts can be up to **600 words and 10 paragraphs**. Long posts sit in a scroll box.
+- If a post looks graphic (self-harm, suicide, abuse, violence, eating disorders,
+  drugs), the writer sees a heads-up flag while typing. The post is **blurred with
+  a sensitive-content warning** (with a border in the theme's color) and **waits for
+  the site owner** before others can see it. Readers click "Show post" to fade the
+  blur away.
+- Replies are a short sentence (up to 50 words, nothing graphic) or **one emoji**.
+- Only the writer can edit or delete their post (and delete their reply).
+- Anyone who has agreed to the rules can report a post or reply.
+
+**Rule breaks** (cuss words, slurs, explicit words — caught automatically, or
+removed by the site owner after a report): the first one is **not posted**, counts
+as the one warning, and blocks posting, replying and reacting for **24 hours**.
+Breaking the rules again after that is a **permanent block**. Blocked people can
+send an appeal (what they said, what they meant, why they should be let back, and
+an optional screenshot) on `/experiences/appeal`.
+
+**The site owner's page:** `/admin` (not linked anywhere, hidden from search
+engines). Sign in with the admin password to see:
+
+- **Waiting** — posts that may be graphic: Approve (shows blurred), Remove, or
+  Remove + rule break.
+- **Flags** — what the word check caught (with the words) and visitors' reports.
+- **Appeals** — with the screenshot and what the word check caught: Unblock,
+  Unblock + clean record, or Keep blocked.
+- **Blocked** — everyone blocked right now.
+- **Recent posts** — to remove anything that slipped through.
+
+**Setting it up (once, in Vercel):**
+
+1. Vercel → this project → **Storage** → **Create Database** → **Upstash for
+   Redis** (the free plan) → connect it to this project. Vercel adds the
+   `KV_REST_API_URL` and `KV_REST_API_TOKEN` settings by itself.
+2. Vercel → this project → **Settings → Environment Variables** → add
+   `ADMIN_PASSWORD` with a password of 8 or more characters that only you know.
+3. Redeploy (Deployments → the newest one → Redeploy).
+
+Until then the page says "Sharing opens soon" and `/admin` shows a checklist.
+
+**Where to edit**
+
+- The rules text: `app/experiences/Rules.js`
+- What counts as a rule break, a graphic post or a bad username: `app/lib/moderation.js`
+  (the extra word lists are scrambled with ROT13 so hateful words don't sit in plain
+  text; scramble new words at rot13.com)
+- Limits, the 24-hour block and how strikes work: `app/lib/exp/service.js`
+- The reply emoji: `app/data/reactions.js`. Custom emoji go in `public/emoji/`
+  and are added there with `image: "/emoji/name.png"`.
+
+**Privacy:** no names, emails or passwords are collected. Each visitor gets a
+random ID in a cookie that only the server can read; that is how it knows whose
+posts are whose and who is blocked. A person who clears their browser data or
+switches devices gets a new ID, so blocks are per device.
+
+---
+
+## 5. Before you submit — quick checklist
 
 - [ ] Show the survey questions to your capstone advisor or a school
       counselor before sharing the page, since the topic is sensitive.
@@ -204,6 +278,8 @@ autumn clip-art, not copies of anyone's artwork.
       Project HOPE, AMA) and remove the bracket note once verified.
 - [ ] Double-check the statistics against their sources and note the year.
 - [ ] Read every page once on your phone to make sure it looks right.
+- [ ] Before sharing the Experiences page, check with your advisor or a school
+      counselor, and plan how often you'll check `/admin` for waiting posts.
 
 ---
 

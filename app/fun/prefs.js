@@ -29,6 +29,7 @@ export const DEFAULTS = {
   sound: false, // sound effects are OFF until someone turns them on
   motion: "lively", // "lively" or "calm"
   font: false, // easier-to-read font
+  stickers: true, // clickable stickers in the background
 };
 
 // Fonts used only while fun mode is on.
@@ -48,6 +49,7 @@ export function loadPrefs() {
       sound: s.sound === true,
       motion: s.motion === "calm" ? "calm" : "lively",
       font: s.font === true,
+      stickers: s.stickers !== false,
     };
     return prefs;
   } catch (e) {
@@ -81,15 +83,17 @@ export function applyPrefs(prefs, reducedMotion) {
     root.setAttribute("data-motion", reducedMotion ? "calm" : prefs.motion);
     if (prefs.font) root.setAttribute("data-font", "readable");
     else root.removeAttribute("data-font");
+    if (prefs.stickers === false) root.setAttribute("data-stickers", "off");
+    else root.removeAttribute("data-stickers");
     root.style.setProperty("--mode-color", prefs.color);
     root.style.setProperty("--mode-hue", String(prefs.hue));
     ensureFonts();
   } else {
-    ["data-mode", "data-theme", "data-motion", "data-font"].forEach((a) => root.removeAttribute(a));
+    ["data-mode", "data-theme", "data-motion", "data-font", "data-stickers"].forEach((a) => root.removeAttribute(a));
   }
 }
 
 // Runs in <head> before the first paint. Keep it small and dependency free.
 export const BOOT_SCRIPT = `(function(){try{var s=JSON.parse(localStorage.getItem("${STORAGE_KEY}")||"null");if(!s||s.on!==true||typeof s.color!=="string"||typeof s.hue!=="number")return;var r=document.documentElement;var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;r.setAttribute("data-mode","divergent");r.setAttribute("data-theme",${JSON.stringify(
   THEME_IDS
-)}.indexOf(s.theme)>-1?s.theme:"surprise");r.setAttribute("data-motion",calm||s.motion==="calm"?"calm":"lively");if(s.font===true)r.setAttribute("data-font","readable");r.style.setProperty("--mode-color",s.color);r.style.setProperty("--mode-hue",String(s.hue));var l=document.createElement("link");l.id="etm-fun-fonts";l.rel="stylesheet";l.href="${FONT_URL}";document.head.appendChild(l)}catch(e){}})();`;
+)}.indexOf(s.theme)>-1?s.theme:"surprise");r.setAttribute("data-motion",calm||s.motion==="calm"?"calm":"lively");if(s.font===true)r.setAttribute("data-font","readable");if(s.stickers===false)r.setAttribute("data-stickers","off");r.style.setProperty("--mode-color",s.color);r.style.setProperty("--mode-hue",String(s.hue));var l=document.createElement("link");l.id="etm-fun-fonts";l.rel="stylesheet";l.href="${FONT_URL}";document.head.appendChild(l)}catch(e){}})();`;

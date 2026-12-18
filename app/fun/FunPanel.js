@@ -44,7 +44,7 @@ function ThemeIcon({ name, color }) {
 */
 
 export default function FunPanel() {
-  const { prefs, reduced, setTheme, setSound, setMotion, setFont, reroll, reset } = useFun();
+  const { prefs, reduced, setTheme, setSound, setMotion, setFont, setStickers, reroll, reset } = useFun();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef(null);
   const panelRef = useRef(null);
@@ -190,6 +190,14 @@ export default function FunPanel() {
               <span className="fun-toggle-text">
                 Easier-to-read font
                 <small>Roomier letters and lines.</small>
+              </span>
+            </label>
+            <label className="fun-toggle">
+              <input type="checkbox" role="switch" checked={prefs.stickers} onChange={(e) => setStickers(e.target.checked)} />
+              <span className="fun-toggle-track" aria-hidden="true"><span className="fun-toggle-knob" /></span>
+              <span className="fun-toggle-text">
+                Stickers
+                <small>Little pictures around the page you can tap.</small>
               </span>
             </label>
           </div>

@@ -4,6 +4,7 @@ import FunProvider from "./fun/FunProvider";
 import FunEffects from "./fun/FunEffects";
 import FunPanel from "./fun/FunPanel";
 import AutumnScene from "./fun/AutumnScene";
+import StickerLayer from "./stickers/StickerLayer";
 import { BOOT_SCRIPT } from "./fun/prefs";
 import ModeSwitch from "./components/ModeSwitch";
 import Nav from "./components/Nav";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
           <Nav />
           <AutumnScene />
           <main>{children}</main>
+          <StickerLayer />
           <Footer />
           <FunPanel />
           <FunEffects />
