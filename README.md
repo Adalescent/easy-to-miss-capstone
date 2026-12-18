@@ -69,6 +69,7 @@ You don't need to touch the design to change words. The main content lives in:
 | Home page wording | `app/page.js` |
 | Medical & Insurance page | `app/medical-and-insurance/page.js` |
 | Colors and fonts | `app/globals.css` (top `:root` section) |
+| The top-right **typical-basic / divergent-interactive** switch | `app/components/ModeSwitch.js` (what it does) and `app/components/mode-switch.css` (how it looks) |
 
 ### The Survey page
 
@@ -90,6 +91,22 @@ one of six areas, and each area lists the conditions its habits can stem from
 **If you collect answers,** collect them only through the Google Form, keep it
 anonymous (don't ask for names or emails), and turn off "Collect email
 addresses" in the form settings.
+
+### The top-right switch
+
+The small **typical-basic / divergent-interactive** switch sits in the top-right
+corner of every page. It is gray while off. Each time it is turned on it picks a
+new random color (always dark enough to read). Its behavior is in
+`app/components/ModeSwitch.js`; its look (size, gray, speed) is in
+`app/components/mode-switch.css`.
+
+While it is on, the page gets `data-mode="divergent"` and the color is available
+to any style as `var(--mode-color)`. To make something else change when the
+switch is on, add a rule like this to `app/globals.css`:
+
+```css
+[data-mode="divergent"] .card { border-color: var(--mode-color); }
+```
 
 ---
 

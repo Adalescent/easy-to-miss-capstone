@@ -1,0 +1,47 @@
+/* ---------- Top-right switch: typical-basic (off) <-> divergent-interactive (on) ----------
+   Behavior and the random color live in ModeSwitch.js; this file is only the look.
+   The random color arrives as --mode-color. */
+
+.mode-strip { padding: 8px 0 6px; } /* the extra room keeps the keyboard focus ring from sliding under the header */
+.mode-strip-inner { display: flex; justify-content: flex-end; }
+
+.mode-switch {
+  --mode-off: #868E8C;   /* gray track while off (3:1 against the page) */
+  --mode-gray: #6B7170;  /* grayed-out label (4.6:1 against the page) */
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--body); font-size: 0.8125rem; font-weight: 600; line-height: 1;
+  white-space: nowrap;
+  -webkit-user-select: none; user-select: none;
+}
+
+/* the two words */
+.mode-label { color: var(--mode-gray); cursor: pointer; transition: color .25s ease; }
+.mode-switch:not(.is-on) .mode-label--left { color: var(--ink); }
+.mode-switch.is-on .mode-label--right { color: var(--mode-color, var(--pine)); }
+
+/* the slider */
+.mode-switch .mode-track {
+  position: relative; flex: none; width: 46px; height: 26px;
+  margin: 0; padding: 0; border: 0; border-radius: 999px;
+  background: var(--mode-off); cursor: pointer;
+  transition: background-color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-switch.is-on .mode-track { background: var(--mode-color, var(--pine)); }
+
+.mode-knob {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform .28s cubic-bezier(.3, 1.35, .5, 1);
+}
+.mode-switch.is-on .mode-knob { transform: translateX(20px); }
+
+@media (max-width: 480px) {
+  .mode-switch { font-size: 0.75rem; gap: 8px; }
+}
+@media (max-width: 340px) {
+  .mode-switch { font-size: 0.6875rem; gap: 6px; }
+}
+
+@media print { .mode-strip { display: none; } }
