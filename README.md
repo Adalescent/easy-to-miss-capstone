@@ -13,6 +13,10 @@ Five pages, matching the website plan from the capstone:
 - **Survey** — a private habit check-in (17 questions in 6 areas) plus the capstone's Google Form
 - **Sources** — grouped APA references with links
 
+There is also a sixth page, **Play** (four short mini-games). It only appears
+while the top-right switch is set to **divergent-interactive** (see "Fun mode"
+below); in **typical-basic** it is hidden and the site looks the way it always did.
+
 ---
 
 ## 1. Run it on your own computer (optional)
@@ -70,6 +74,10 @@ You don't need to touch the design to change words. The main content lives in:
 | Medical & Insurance page | `app/medical-and-insurance/page.js` |
 | Colors and fonts | `app/globals.css` (top `:root` section) |
 | The top-right **typical-basic / divergent-interactive** switch | `app/components/ModeSwitch.js` (what it does) and `app/components/mode-switch.css` (how it looks) |
+| Fun mode: color themes, effects, sound, settings panel | the `app/fun/` folder: `prefs.js` (theme list and saved settings), `fun.css` (the look), `sounds.js` (the sounds), `FunPanel.js` (the Fun settings box) |
+| The mini-games: questions, scoring, wording | `app/play/games/` (one file per game) and `app/play/logic.js` (how rounds are built) |
+| The short card labels and "not this one" lists the games use | `app/data/games.js` |
+| Mini-game styling | `app/play/play.css` |
 
 ### The Survey page
 
@@ -92,21 +100,83 @@ one of six areas, and each area lists the conditions its habits can stem from
 anonymous (don't ask for names or emails), and turn off "Collect email
 addresses" in the form settings.
 
-### The top-right switch
+### The top-right switch and fun mode
 
 The small **typical-basic / divergent-interactive** switch sits in the top-right
-corner of every page. It is gray while off. Each time it is turned on it picks a
-new random color (always dark enough to read). Its behavior is in
-`app/components/ModeSwitch.js`; its look (size, gray, speed) is in
-`app/components/mode-switch.css`.
+corner of every page. **typical-basic** is the plain site. Turning the switch on
+(**divergent-interactive**) turns on **fun mode**. The switch is gray while off,
+and each time it is turned on it picks a new random color (always dark enough to
+read). Its behavior is in `app/components/ModeSwitch.js`; its look (size, gray,
+speed) is in `app/components/mode-switch.css`.
 
-While it is on, the page gets `data-mode="divergent"` and the color is available
-to any style as `var(--mode-color)`. To make something else change when the
-switch is on, add a rule like this to `app/globals.css`:
+#### What fun mode changes
+
+- **Look:** a color theme (Surprise, Sunny, Ocean, Berry, Forest or Midnight),
+  rounder fonts, soft shapes in the background, bigger and bouncier buttons.
+- **Effects:** sparkles when something is clicked, pages and cards that pop in,
+  and a reading-progress bar along the top. These only happen in **Lively**
+  motion. **Calm** turns all of them off, and it is switched on automatically
+  for anyone whose device asks for reduced motion.
+- **Sound:** soft blips and whooshes (made by the browser, no sound files).
+  **Sound is off by default** and only plays after a visitor turns it on in
+  Fun settings, because sudden sound can be hard on some people.
+- **Fun settings** (the button at the bottom right): theme, Calm or Lively,
+  sound on/off, an easier-to-read font, and **Reset these**.
+- **Play page:** four mini-games (below).
+
+Fun mode remembers the visitor's choices **on their own device only** (in the
+browser's local storage under the name `etm-fun-v1`). Nothing is sent anywhere.
+Playing the games saves nothing at all.
+
+#### The Play page (mini-games)
+
+All four games are built from the guide's own content and have no timers:
+
+- **Sign Sorter** — 8 rounds: match a quiet sign to the entry that lists it.
+- **Memory Match** — flip cards to pair each condition with one short label.
+- **One Habit, Many Roots** — pick every condition a habit can come from
+  (uses the six areas from the Survey page).
+- **Chill Corner** — a pop-it board and a slow-breathing bubble. No score.
+
+Stars are counted for the current visit only. The Play page says up front that
+the games are for learning, not for diagnosing, and the mood habit shows the
+988 line.
+
+The games read their content straight from `app/data/disorders.js` and
+`app/data/survey.js`, so editing a sign or a survey question there updates the
+games too. To change how a game plays, edit its file in `app/play/games/`.
+`app/data/games.js` holds the two small extras the games need:
+
+- **`matchLabels`** — one short card label per condition for Memory Match. If you
+  add a new condition to the Information page, add a label for it here to bring
+  it into that game (without one it is simply left out of Memory Match).
+- **`sorterNot`** — for each sign, the conditions that must never be offered as a
+  wrong answer because the sign could also fairly fit them. Each list follows the
+  order of that condition's `signs` in `disorders.js`, so if you reorder or insert
+  signs, adjust it to match. If you skip this nothing breaks; Sign Sorter may just
+  offer a wrong answer that is a little too close.
+
+#### How fun mode is kept separate from the normal site
+
+While fun mode is on, the page carries `data-mode="divergent"` and the color is
+available to any style as `var(--mode-color)`. **Every** fun style starts with
+`html[data-mode="divergent"]`, which is why the normal site is unchanged.
 
 ```css
-[data-mode="divergent"] .card { border-color: var(--mode-color); }
+/* in app/fun/fun.css */
+html[data-mode="divergent"] .card { border-color: var(--mode-color); }
 ```
+
+Two small conventions worth knowing:
+
+- Add the class **`fun-only`** to anything that should exist only in fun mode
+  (the Play link and the Home page's Play card use it).
+- Add **`data-fun-silent`** to an area where the site-wide click sparkles and
+  sounds should stay out of the way (the games do this so their own feedback is
+  not doubled up).
+
+To add a color theme, copy one theme block in `app/fun/fun.css`, give it a new
+`data-theme` name, then add one line to `THEMES` in `app/fun/prefs.js`.
 
 ---
 

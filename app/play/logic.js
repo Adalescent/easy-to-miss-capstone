@@ -66,8 +66,10 @@ export function buildSorterGame(n = 8, rng = Math.random) {
 // ---------- Memory Match ----------
 
 // 2 x pairs cards: each condition's name and one short label for it.
+// Only conditions that have a label in app/data/games.js are used, so adding a
+// new condition to the guide can never make a blank card.
 export function buildMatchDeck(pairs = 6, rng = Math.random) {
-  const ids = shuffle(IDS, rng).slice(0, pairs);
+  const ids = shuffle(IDS.filter((id) => matchLabels[id]), rng).slice(0, pairs);
   const cards = [];
   for (const id of ids) {
     cards.push({ key: `${id}-name`, pairId: id, kind: "name", text: NAME[id] });
