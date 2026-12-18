@@ -9,6 +9,7 @@ const links = [
   { href: "/medical-and-insurance", label: "Medical & Insurance" },
   { href: "/survey", label: "Survey" },
   { href: "/sources", label: "Sources" },
+  { href: "/play", label: "Play", funOnly: true }, // only shows in divergent-interactive mode
 ];
 
 export default function Nav() {
@@ -25,7 +26,11 @@ export default function Nav() {
             const active =
               l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
             return (
-              <Link key={l.href} href={l.href} className={active ? "active" : ""}>
+              <Link
+                key={l.href}
+                href={l.href}
+                className={[active ? "active" : "", l.funOnly ? "fun-only" : ""].filter(Boolean).join(" ")}
+              >
                 {l.label}
               </Link>
             );

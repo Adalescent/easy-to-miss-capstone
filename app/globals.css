@@ -237,3 +237,15 @@ a:hover { color: var(--amber); }
 }
 
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Buttons (shared by the Survey and Play pages) ---------- */
+.btn {
+  display: inline-block; font-family: var(--body); font-size: 0.95rem; font-weight: 600;
+  line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+  padding: 11px 22px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.btn:hover:not(:disabled) { background: #EDF3F0; color: var(--ink); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--pine); color: #fff; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }

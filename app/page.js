@@ -111,6 +111,14 @@ export default function Home() {
               <span className="go">Take the check-in →</span>
             </Link>
           </div>
+          <Link href="/play" className="card card-link fun-only" style={{ marginTop: 18 }}>
+            <h3>Feeling restless? Try the mini-games</h3>
+            <p>
+              Short, no-timer games that use what’s in the guide: match signs, flip cards, and see how one
+              habit can come from many places.
+            </p>
+            <span className="go">Play →</span>
+          </Link>
         </div>
       </section>
 

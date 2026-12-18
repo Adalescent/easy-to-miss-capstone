@@ -23,8 +23,8 @@
 html[data-mode="divergent"] .fun-root { display: block; }
 html[data-mode="divergent"] .fun-fx { display: block; }
 html[data-mode="divergent"] .fun-progress { display: block; }
-.fun-only { display: none; }
-html[data-mode="divergent"] .fun-only { display: inline-block; }
+/* anything marked fun-only (like the Play tab) is simply absent in the normal mode */
+html:not([data-mode="divergent"]) .fun-only { display: none !important; }
 
 /* =====================================================================
    1. THEMES  (colors)
@@ -236,6 +236,13 @@ html[data-mode="divergent"][data-motion="lively"] body::before {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='40' cy='46' r='10'/%3E%3Cpath d='M262 30v20M252 40h20'/%3E%3Cpath d='M100 130q9-12 18 0t18 0t18 0'/%3E%3Cpath d='M236 196l9 16h-18z'/%3E%3Cpath d='M30 232q9-12 18 0t18 0'/%3E%3Cpath d='M168 292l7 7m0-7l-7 7'/%3E%3Ccircle cx='196' cy='60' r='4'/%3E%3Ccircle cx='292' cy='140' r='7'/%3E%3C/g%3E%3Cpath fill='black' d='M150 190l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath fill='black' d='M52 140l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z'/%3E%3C/svg%3E");
   -webkit-mask-size: 320px 320px;
   mask-size: 320px 320px;
+}
+
+/* Keep focused elements and #links clear of the sticky header (wide screens)
+   and of the floating "Fun settings" button. */
+html[data-mode="divergent"] { scroll-padding-bottom: 88px; }
+@media (min-width: 861px) {
+  html[data-mode="divergent"] { scroll-padding-top: 120px; }
 }
 
 /* =====================================================================

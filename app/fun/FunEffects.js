@@ -55,7 +55,10 @@ export default function FunEffects() {
     let last = 0;
     const onClick = (e) => {
       const el = e.target instanceof Element ? e.target.closest(CLICKABLE) : null;
-      if (!el || el.closest("[data-fun-silent]") || el.disabled) return;
+      if (!el || el.disabled) return;
+      // Silent zones (like the mini-games) are checked along the path the click took,
+      // because the control may already have been removed from the page by now.
+      if (e.composedPath().some((n) => n instanceof Element && n.hasAttribute("data-fun-silent"))) return;
       const now = performance.now();
       if (now - last < 90) return;
       last = now;
@@ -65,6 +68,7 @@ export default function FunEffects() {
         let y = e.clientY;
         if (!x && !y) {
           // keyboard activation has no pointer position: use the middle of the control
+          if (!el.isConnected) return; // ...unless the control was just removed
           const r = el.getBoundingClientRect();
           x = r.left + r.width / 2;
           y = r.top + r.height / 2;
@@ -92,6 +96,16 @@ export default function FunEffects() {
     window.addEventListener("fun:on", onTurnedOn);
     return () => window.removeEventListener("fun:on", onTurnedOn);
   }, [prefs.sound, motion]);
+
+  // Sparkles asked for by the games (see useFx.js).
+  useEffect(() => {
+    const onBurst = (e) => {
+      if (!lively || !e.detail) return;
+      burst(e.detail.x, e.detail.y, fxRef.current, e.detail.count || 12);
+    };
+    window.addEventListener("fun:burst", onBurst);
+    return () => window.removeEventListener("fun:burst", onBurst);
+  }, [lively]);
 
   // Changing pages.
   useEffect(() => {
