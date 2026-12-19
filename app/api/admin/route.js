@@ -17,7 +17,11 @@ export async function GET(request) {
   try {
     const img = new URL(request.url).searchParams.get("appealImage");
     if (img) return json({ image: await S.adminAppealImage(img) });
-    const [overview, stats] = await Promise.all([S.adminOverview(), readStats()]);
+    // If the numbers can't be read, moderation still works.
+    const [overview, stats] = await Promise.all([
+      S.adminOverview(),
+      readStats().catch((e) => { console.error("admin stats", e); return null; }),
+    ]);
     return json({ setup, signedIn: true, ...overview, stats });
   } catch (e) {
     console.error("admin api", e);

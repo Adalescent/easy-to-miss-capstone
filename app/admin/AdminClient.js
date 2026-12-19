@@ -5,7 +5,7 @@ import Icon from "./icons";
 import Moderation from "./Moderation";
 import { Ring, ColumnChart, BarList, SplitBar, VisitCalendar } from "./charts";
 import { RANGES, daysFor, dayRange, shiftDay, sum, summarize, fmt, fmtDay, toCsv } from "./data";
-import { THEME_NAMES, ITEM_NAMES, REACTION_LABELS } from "../lib/stats/events";
+import { THEME_NAMES, ITEM_NAMES, REACTION_LABELS, dayKey } from "../lib/stats/events";
 import { STICKERS } from "../stickers/art";
 import { Emoji } from "../experiences/Emoji";
 import { NOCOUNT_KEY } from "../stats/track";
@@ -98,7 +98,10 @@ export default function AdminClient() {
     );
   }
   if (!data.signedIn) return <Frame><Login onDone={load} /></Frame>;
-  if (!data.stats) return <Frame><p role="alert">{data.error || "The numbers couldn't be loaded."} Try refreshing the page.</p></Frame>;
+  if (!data.stats) {
+    const today = dayKey();
+    return <Dashboard data={{ ...data, stats: { start: { day: today }, today, days: {} }, statsMissing: true }} reload={load} />;
+  }
   return <Dashboard data={data} reload={load} />;
 }
 
@@ -303,6 +306,9 @@ function Dashboard({ data, reload }) {
             </div>
           </header>
           {busy ? <p className="adm-sr" role="status">Refreshing…</p> : null}
+          {data.statsMissing ? (
+            <p className="adm-msg" role="alert">The numbers couldn&rsquo;t be loaded just now, so they show as zero. Moderation still works. Try &ldquo;Refresh the numbers&rdquo; in the ⋮ menu in a minute.</p>
+          ) : null}
 
           <div id="adm-main" tabIndex={-1} className={`adm-main is-${view}`} role="region" aria-label={viewTitle}>
             {view === "overview" ? (
