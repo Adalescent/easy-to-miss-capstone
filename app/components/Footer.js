@@ -44,7 +44,8 @@ export default function Footer() {
         </p>
         <p className="disclaimer">
           Visits, game plays and check-ins are counted only as anonymous daily
-          totals: no names, accounts, survey answers or tracking cookies.
+          totals (by this site, and page views by Vercel Web Analytics): no
+          names, accounts, survey answers or tracking cookies.
         </p>
       </div>
     </footer>

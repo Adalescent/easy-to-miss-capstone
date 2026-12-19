@@ -11,6 +11,7 @@ import ModeSwitch from "./components/ModeSwitch";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import SiteStats from "./stats/SiteStats";
+import VercelAnalytics from "./stats/VercelAnalytics";
 
 export const metadata = {
   title: {
@@ -46,6 +47,8 @@ export default function RootLayout({ children }) {
           <FunPanel />
           <FunEffects />
           <SiteStats />
+          {/* only on Vercel, where its script lives (VERCEL is set there) */}
+          {process.env.VERCEL || process.env.ETM_TEST_VERCEL_ANALYTICS ? <VercelAnalytics /> : null}
         </FunProvider>
       </body>
     </html>

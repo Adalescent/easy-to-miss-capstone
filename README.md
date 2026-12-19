@@ -341,8 +341,23 @@ best effort: someone determined could add fake counts, so treat them as a
 good picture, not an exact record. Counting began on Dec 18, 2026 (Experiences
 posts made before that were added in once, on their own days).
 
+**Vercel Web Analytics is lined up with it.** Web Analytics is turned on for
+the Vercel project, and `app/stats/VercelAnalytics.js` adds Vercel's
+`<Analytics />` (from `@vercel/analytics`) to every page, only when the site
+runs on Vercel. Its `beforeSend` rule skips exactly what the site's own counter
+skips (the `/admin` pages, Global Privacy Control / Do Not Track, devices
+switched off with "Don't count this device", and the owner while signed in to
+`/admin`), so **page views match**. The dashboard also counts **Visitors** the
+way Vercel does (each device once a day), next to Visits (a new visit after 30
+minutes away). Expect small differences: some ad blockers block Vercel's
+counter, Vercel's days may start at a different hour, and Vercel's free plan
+keeps one month of data and doesn't count custom events, so games, stars, the
+survey and Experiences are only in the site's own dashboard. Open Vercel's
+numbers from the dashboard's Visitors section or the ⋮ menu, or in Vercel →
+the project → Analytics.
+
 - What is counted, and the limits on it: `app/lib/stats/events.js`
-- The browser side: `app/stats/track.js` (and `app/stats/SiteStats.js` for page views and links)
+- The browser side: `app/stats/track.js` (and `app/stats/SiteStats.js` for page views and links, `app/stats/VercelAnalytics.js` for Vercel)
 - The server side: `app/api/stats/route.js` and `app/lib/stats/store.js`
 - The dashboard: `app/admin/` (`AdminClient.js`, `charts.js`, `data.js`, `admin.css`)
 

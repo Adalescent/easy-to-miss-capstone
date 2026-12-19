@@ -8,7 +8,10 @@ import { RANGES, daysFor, dayRange, shiftDay, sum, summarize, fmt, fmtDay, toCsv
 import { THEME_NAMES, ITEM_NAMES, REACTION_LABELS, dayKey } from "../lib/stats/events";
 import { STICKERS } from "../stickers/art";
 import { Emoji } from "../experiences/Emoji";
-import { NOCOUNT_KEY } from "../stats/track";
+import { NOCOUNT_KEY, markOwner } from "../stats/track";
+
+// Vercel's own analytics page for this project (page views and visitors).
+const VERCEL_ANALYTICS = "https://vercel.com/nykaylabm-8626/easy-to-miss-capstone/analytics";
 
 /*
   The site owner's dashboard (only reachable at /admin with the admin password).
@@ -82,7 +85,10 @@ export default function AdminClient() {
   const [data, setData] = useState(null);
   const load = useCallback(async () => {
     const r = await fetch("/api/admin", { cache: "no-store" });
-    setData(await r.json().catch(() => ({ error: "Couldn't load." })));
+    const d = await r.json().catch(() => ({ error: "Couldn't load." }));
+    // While signed in, this browser isn't counted by the site or by Vercel.
+    if (d.setup) markOwner(Boolean(d.signedIn));
+    setData(d);
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -160,8 +166,8 @@ function Stat({ label, value, note }) {
 }
 
 function OverTime({ stats, days, idBase }) {
-  const [metric, setMetric] = useState("visits");
-  const metrics = [["visits", "Visits", "visits"], ["pv", "Page views", "page views"], ["stars", "Stars", "stars"]];
+  const [metric, setMetric] = useState("pv");
+  const metrics = [["pv", "Page views", "page views"], ["uv", "Visitors", "visitors"], ["visits", "Visits", "visits"], ["stars", "Stars", "stars"]];
   const [, name, unit] = metrics.find((m) => m[0] === metric);
   const points = days.map((d) => ({ day: d, value: stats.days[d]?.[metric] || 0, counted: d >= stats.start.day }));
   return (
@@ -270,7 +276,7 @@ function Dashboard({ data, reload }) {
           </nav>
           <div className="adm-side-foot">
             <a href="/" className="adm-sidelink"><Icon name="site" /> View the site</a>
-            <button type="button" className="adm-sidelink" onClick={async () => { await call("logout"); reload(); }}><Icon name="logout" /> Sign out</button>
+            <button type="button" className="adm-sidelink" onClick={async () => { await call("logout"); markOwner(false); reload(); }}><Icon name="logout" /> Sign out</button>
           </div>
         </aside>
 
@@ -298,8 +304,9 @@ function Dashboard({ data, reload }) {
                       <Icon name="eye" size={18} /> Don&rsquo;t count this device
                       <span className="adm-switch" aria-hidden="true" />
                     </button>
+                    <a href={VERCEL_ANALYTICS} target="_blank" rel="noreferrer"><Icon name="visitors" size={18} /> Open Vercel Analytics</a>
                     <a href="/"><Icon name="site" size={18} /> View the site</a>
-                    <button type="button" onClick={async () => { await call("logout"); reload(); }}><Icon name="logout" size={18} /> Sign out</button>
+                    <button type="button" onClick={async () => { await call("logout"); markOwner(false); reload(); }}><Icon name="logout" size={18} /> Sign out</button>
                   </div>
                 ) : null}
               </div>
@@ -315,7 +322,7 @@ function Dashboard({ data, reload }) {
               <div className="adm-ov">
                 <Panel title="At a glance" id="ov-glance" className="adm-glance" action={<span className="adm-chip">{RANGES.find((r) => r[0] === range)[1]}</span>}>
                   <ul className="adm-rows">
-                    <GlanceRow icon="visitors" label="Visits" note={`${fmt(s.fresh)} new, ${fmt(s.returning)} returning`} value={s.visits} onGo={() => go("visitors")} goLabel="Open Visitors" />
+                    <GlanceRow icon="visitors" label="Visitors" note={`${fmt(s.visits)} visits, ${fmt(s.fresh)} new`} value={s.visitors} onGo={() => go("visitors")} goLabel="Open Visitors" />
                     <GlanceRow icon="eye" label="Page views" note={s.funShare == null ? "No pages opened yet" : `${s.funShare}% in fun mode`} value={s.pv} onGo={() => go("visitors")} goLabel="Open Visitors" />
                     <GlanceRow icon="star" label="Stars earned" note="By everyone, all together" value={s.stars} onGo={() => go("games")} goLabel="Open Games & stars" />
                     <GlanceRow icon="survey" label="Check-ins finished" note={`${fmt(s.svStart)} started`} value={s.svDone} onGo={() => go("survey")} goLabel="Open Survey" />
@@ -353,11 +360,23 @@ function Dashboard({ data, reload }) {
             {view === "visitors" ? (
               <div className="adm-grid2">
                 <div className="adm-stats adm-span2">
-                  <Stat label="Visits" value={s.visits} note={`in ${rangeName}`} />
-                  <Stat label="Page views" value={s.pv} note={s.visits ? `${(s.pv / s.visits).toFixed(1)} per visit` : null} />
+                  <Stat label="Visitors" value={s.visitors} note="each device once a day, like Vercel" />
+                  <Stat label="Page views" value={s.pv} note={`in ${rangeName}`} />
+                  <Stat label="Visits" value={s.visits} note={s.visits ? `${(s.pv / s.visits).toFixed(1)} pages per visit` : "a new visit after 30 minutes away"} />
                   <Stat label="New visitors" value={s.fresh} note="first time on that device" />
                   <Stat label="Fun mode turned on" value={s.funOn} note="times" />
                 </div>
+                <Panel title="Vercel Analytics" id="vi-vercel" className="adm-span2 adm-note" action={<a className="adm-btn" href={VERCEL_ANALYTICS} target="_blank" rel="noreferrer">Open Vercel Analytics</a>}>
+                  <p>
+                    Vercel counts the same <strong>page views</strong> and <strong>visitors</strong> as this page, and leaves out the same people
+                    (the admin pages, browsers that ask not to be tracked, devices you switched off, and you while signed in).
+                  </p>
+                  <p className="adm-muted">
+                    Small differences are normal: some ad blockers block Vercel&rsquo;s counter, Vercel&rsquo;s days can start at a different hour,
+                    and the free plan keeps one month of data there. Games, stars, the survey and Experiences are only counted here
+                    (Vercel&rsquo;s free plan doesn&rsquo;t count those).
+                  </p>
+                </Panel>
                 <div className="adm-span2"><OverTime stats={stats} days={chartDays} idBase="vi" /></div>
                 <Panel title="Pages people opened" id="vi-pages">
                   <BarList rows={[...s.pages].sort((a, b) => b[1] - a[1]).filter((r) => r[1] || r[0] !== "Other addresses")} empty="No page views yet in this range." suffix="views" />
@@ -535,7 +554,7 @@ function WaitRow({ icon, label, note, value, onGo }) {
 function DayDetail({ stats, day }) {
   const d = summarize(stats.days[day] || {});
   const rows = [
-    ["visitors", "Visitors", `${fmt(d.visits)} visit${d.visits === 1 ? "" : "s"}, ${fmt(d.pv)} page view${d.pv === 1 ? "" : "s"}`],
+    ["visitors", "Visitors", `${fmt(d.visitors)} visitor${d.visitors === 1 ? "" : "s"}, ${fmt(d.pv)} page view${d.pv === 1 ? "" : "s"}`],
     ["games", "Games", `${fmt(d.stars)} star${d.stars === 1 ? "" : "s"}, ${fmt(d.gamesFinished)} game${d.gamesFinished === 1 ? "" : "s"} finished`],
     ["survey", "Survey", `${fmt(d.svStart)} started, ${fmt(d.svDone)} finished`],
     ["posts", "Experiences", `${fmt(d.posts)} post${d.posts === 1 ? "" : "s"}, ${fmt(d.replies + d.reacts)} replies and reactions`],

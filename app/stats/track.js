@@ -10,12 +10,18 @@
   next page of the same visit) and whether it has visited before.
 
   Not counted at all: browsers that ask not to be tracked (Global Privacy
-  Control or Do Not Track), and devices the site owner switched off in /admin.
+  Control or Do Not Track), devices the site owner switched off in /admin, and
+  the owner's browser while she is signed in to /admin. Vercel Web Analytics
+  follows exactly the same rules (app/stats/VercelAnalytics.js), so the two
+  stay in step.
 */
 
 const LAST_KEY = "etm-last-v1";
 const SEEN_KEY = "etm-seen-v1";
+const DAY_KEY = "etm-day-v1";
 export const NOCOUNT_KEY = "etm-nocount-v1";
+const OWNER_KEY = "etm-owner-until-v1";
+const OWNER_HOURS = 12; // same as the admin sign-in
 const VISIT_GAP = 30 * 60 * 1000; // 30 minutes without a page view starts a new visit
 
 let queue = new Map(); // JSON of [name, ...details] -> count
@@ -35,7 +41,23 @@ export function countingAllowed() {
   if (typeof window === "undefined") return false;
   const n = window.navigator;
   if (n.globalPrivacyControl === true || n.doNotTrack === "1" || window.doNotTrack === "1") return false;
-  return getItem(NOCOUNT_KEY) !== "1";
+  if (getItem(NOCOUNT_KEY) === "1") return false;
+  return !(Number(getItem(OWNER_KEY)) > Date.now());
+}
+
+/** The owner signed in to /admin on this browser: count nothing here until she signs out (or 12 hours pass). */
+export function markOwner(signedIn) {
+  try {
+    if (signedIn) window.localStorage.setItem(OWNER_KEY, String(Date.now() + OWNER_HOURS * 3600 * 1000));
+    else window.localStorage.removeItem(OWNER_KEY);
+  } catch {
+    /* not saved */
+  }
+}
+
+// Today's date in New York (the dashboard's days), e.g. "2026-12-19".
+function today() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
 
 function send(useBeacon) {
@@ -95,10 +117,14 @@ export function trackPageView(path) {
   const last = Number(getItem(LAST_KEY)) || 0;
   const isVisit = !last || t - last > VISIT_GAP;
   const isNew = !getItem(SEEN_KEY);
+  // "Visitors" the way Vercel counts them: each device once per day.
+  const day = today();
+  const isDaily = getItem(DAY_KEY) !== day;
   setItem(LAST_KEY, String(t));
   if (isNew) setItem(SEEN_KEY, "1");
+  if (isDaily) setItem(DAY_KEY, day);
   const w = window.innerWidth;
   const device = w < 640 ? "phone" : w < 1024 ? "tablet" : "computer";
   const mode = document.documentElement.getAttribute("data-mode") === "divergent" ? "fun" : "typical";
-  track("pv", path, mode, isVisit, isVisit && isNew, isVisit ? device : null);
+  track("pv", path, mode, isVisit, isVisit && isNew, isVisit ? device : null, isDaily);
 }

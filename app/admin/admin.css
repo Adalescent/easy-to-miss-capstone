@@ -491,3 +491,4 @@ body:has(#etm-admin) {
   #etm-admin .adm-tabbar, #etm-admin .adm-side, #etm-admin .adm-tools { display: none !important; }
   #etm-admin.adm-app { padding: 0; background: #fff; }
 }
+#etm-admin a.adm-btn { text-decoration: none; }

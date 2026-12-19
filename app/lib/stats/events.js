@@ -71,7 +71,7 @@ export function countersFor(events) {
     const n = Math.max(1, Math.min(MAX_COUNT, Math.floor(Number(c)) || 1));
     switch (name) {
       case "pv": {
-        // [n, "pv", path, mode, isVisit, isNewDevice, device] -- details go in a, b, d, e and raw[6]
+        // [n, "pv", path, mode, isVisit, isNewDevice, device, isFirstToday] -- a, b, d, e, raw[6], raw[7]
         const m = Math.min(n, 10);
         add("pv", m);
         add(`p:${pageOf(String(a))}`, m);
@@ -82,6 +82,7 @@ export function countersFor(events) {
           if (DEVICES.some(([id]) => id === dev)) add(`dev:${dev}`);
           if (e === true) add("new");
         }
+        if (raw[7] === true) add("uv"); // a visitor, once per device per day (like Vercel's "Visitors")
         break;
       }
       case "fun": add("funon", Math.min(n, 5)); break;

@@ -74,6 +74,7 @@ export function summarize(t) {
       .map(([f, v]) => [f.slice(prefix.length), v])
       .sort((a, b) => b[1] - a[1]);
   return {
+    visitors: n(t, "uv"),
     visits, fresh, returning: Math.max(0, visits - fresh), pv,
     pvFun: n(t, "pvfun"),
     funShare: pct(n(t, "pvfun"), pv),
@@ -101,7 +102,7 @@ export function summarize(t) {
 /* A spreadsheet of every day, for the capstone write-up. */
 const CSV_COLUMNS = [
   ["Date", null],
-  ["Visits", "visits"], ["Page views", "pv"], ["New visitors", "new"], ["Page views in fun mode", "pvfun"],
+  ["Visitors (each device once a day)", "uv"], ["Visits", "visits"], ["Page views", "pv"], ["New visitors", "new"], ["Page views in fun mode", "pvfun"],
   ["Fun mode turned on", "funon"], ["Stars earned", "stars"], ["Stars spent", "spent"],
   ["Games opened", (s) => GAMES.reduce((a, [id]) => a + (s[`g:${id}:open`] || 0), 0)],
   ["Games finished", (s) => GAMES.reduce((a, [id]) => a + (s[`g:${id}:done`] || 0), 0)],
