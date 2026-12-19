@@ -1,5 +1,4 @@
 import AdminClient from "./AdminClient";
-import "../experiences/experiences.css";
 import "./admin.css";
 
 export const metadata = {
@@ -7,12 +6,13 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
+// The dashboard takes over the whole screen (admin.css hides the site's own menu,
+// footer and fun-mode extras while it is open).
 export default function AdminPage() {
   return (
-    <section className="section">
-      <div className="wrap">
-        <AdminClient />
-      </div>
-    </section>
+    <>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" precedence="default" />
+      <AdminClient />
+    </>
   );
 }

@@ -9,6 +9,7 @@ import { UPDATES } from "../../data/updates";
 import { ProfileBannerArt, ProfilePortrait } from "./art";
 import { TUNES, playTune } from "./tunes";
 import "./sprinkle.css";
+import { track as countIt } from "../../stats/track";
 
 /*
   The extra parts of the Sprinkle Profile theme (a lucky-star theme from the Trade Market):
@@ -159,6 +160,7 @@ function MusicPlayer() {
   const start = useCallback((i) => {
     player.current?.stop();
     player.current = playTune(TUNES[i], vol);
+    if (player.current) countIt("tune", i);
     setPlaying(Boolean(player.current));
     setSecs(0);
   }, [vol]);

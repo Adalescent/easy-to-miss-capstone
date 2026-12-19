@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import GameShell from "../GameShell";
+import { track } from "../../stats/track";
 
 // Two small, no-score toys: a pop-it to fidget with and a slow-breathing bubble.
 
@@ -15,6 +16,7 @@ function PopIt({ fx }) {
 
   function toggle(i) {
     fx.sfx(popped[i] ? "flip" : "pop");
+    if (!popped[i]) track("g", "chill", "pop");
     setPopped((p) => {
       const n = p.slice();
       n[i] = !n[i];
@@ -94,6 +96,7 @@ function Breathe({ fx }) {
           if (count >= CYCLES) {
             setRunning(false);
             setPhase("done");
+            track("g", "chill", "breath");
             fxRef.current.sfx("good");
           } else {
             run("in");

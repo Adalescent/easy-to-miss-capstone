@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import GameShell from "../GameShell";
 import { buildSorterGame, quoted, NAME } from "../logic";
+import { track } from "../../stats/track";
 
 const ROUNDS = 8;
 
@@ -37,6 +38,7 @@ export default function SignSorter({ fx, addStars, onExit }) {
     setPicked(null);
     setLog([]);
     setPhase("play");
+    track("g", "sorter", "play");
   }
 
   function choose(id, el) {
@@ -45,6 +47,7 @@ export default function SignSorter({ fx, addStars, onExit }) {
     const ok = id === round.item.from;
     setPicked(id);
     setLog((l) => [...l, { item: round.item, ok }]);
+    track("g", "sorter", ok ? "right" : "wrong");
     if (ok) {
       addStars(1);
       fx.sfx("good");
@@ -57,6 +60,7 @@ export default function SignSorter({ fx, addStars, onExit }) {
   function next() {
     if (i + 1 >= rounds.length) {
       setPhase("end");
+      track("g", "sorter", "done");
       fx.sfx("win");
       fx.burst({ x: window.innerWidth / 2, y: window.innerHeight / 3 }, 26);
     } else {

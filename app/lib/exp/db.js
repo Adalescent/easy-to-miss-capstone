@@ -73,6 +73,30 @@ class MemoryRedis {
     const end = stop < 0 ? arr.length + stop : stop;
     return arr.slice(start, end + 1);
   }
+  async hincrby(key, field, n) {
+    const e = this._alive(key);
+    const h = e && typeof e.v === "object" ? e.v : {};
+    h[field] = (Number(h[field]) || 0) + n;
+    this.kv.set(key, { v: h, exp: e ? e.exp : 0 });
+    return h[field];
+  }
+  async hgetall(key) { const e = this._alive(key); return e && typeof e.v === "object" ? structuredClone(e.v) : null; }
+  async scan(cursor, { match = "*" } = {}) {
+    const re = new RegExp("^" + match.split("*").map((x) => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
+    const keys = [...this.kv.keys(), ...this.z.keys(), ...this.s.keys()].filter((k) => re.test(k) && (this.kv.has(k) ? this._alive(k) : true));
+    return ["0", keys];
+  }
+  // Commands queued and run in order by exec(), like Upstash's pipeline.
+  pipeline() {
+    const ops = [];
+    const self = this;
+    return new Proxy({}, {
+      get(_, name) {
+        if (name === "exec") return async () => { const out = []; for (const [m, a] of ops) out.push(await self[m](...a)); return out; };
+        return (...args) => { ops.push([name, args]); return this; };
+      },
+    });
+  }
   async sadd(key, ...members) { const s = this.s.get(key) || new Set(); members.forEach((x) => s.add(x)); this.s.set(key, s); return members.length; }
   async sismember(key, member) { return this.s.get(key)?.has(member) ? 1 : 0; }
 }

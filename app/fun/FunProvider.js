@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULTS, applyPrefs, loadPrefs, savePrefs } from "./prefs";
 import { randomColor } from "./color";
+import { track } from "../stats/track";
 
 /*
   Shared settings for divergent-interactive ("fun") mode.
@@ -89,7 +90,7 @@ export default function FunProvider({ children }) {
       reduced,
       motion: reduced ? "calm" : prefs.motion, // what is actually used
       setOn,
-      setTheme: (theme) => update({ theme }),
+      setTheme: (theme) => { track("theme", theme); update({ theme }); },
       setSound: (sound) => update({ sound }),
       setMotion: (motion) => update({ motion }),
       setFont: (font) => update({ font }),

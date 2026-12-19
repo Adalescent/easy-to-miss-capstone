@@ -6,6 +6,7 @@ import {
   countWords, countParagraphs, tidyPost, tidyReply,
 } from "../moderation";
 import { REACTION_IDS } from "../../data/reactions";
+import { bump } from "../stats/store";
 
 /*
   The rules of the Experiences page, enforced on the server.
@@ -119,6 +120,7 @@ export async function join(uid, ip, { username, agree }) {
     strikes: [], hadTempBlock: false, blockedUntil: 0, permanent: false, appealId: null, appealStatus: null,
   };
   await db().set(k.user(uid), user);
+  await bump({ "x:join": 1 });
   return user;
 }
 
@@ -151,6 +153,7 @@ async function addStrike(user, { reason, words = [], text = "", where, by = "fil
     id: flagId, type: "rule", by, at, userId: user.id, username: user.username, reason, words,
     text: String(text).slice(0, 4000), where, result,
   });
+  await bump({ "x:break": 1 });
   return { result, block: blockState(user) };
 }
 
@@ -194,6 +197,7 @@ export async function createPost(uid, raw) {
   await db().set(k.post(post.id), post);
   await db().zadd(post.status === "public" ? k.pub : k.pending, { score: post.createdAt, member: post.id });
   await db().zadd(k.userPosts(uid), { score: post.createdAt, member: post.id });
+  await bump(post.status === "pending" ? { "x:post": 1, "x:pending": 1 } : { "x:post": 1 });
   return { post: shapePost(post, uid, []), crisis: mentionsCrisis(text) };
 }
 
@@ -267,6 +271,7 @@ export async function addReply(uid, postId, { text: raw, emoji }) {
   Object.assign(reply, { id: id(), postId, authorId: uid, username: user.username, createdAt: now() });
   await db().set(k.reply(reply.id), reply);
   await db().zadd(k.replies(postId), { score: reply.createdAt, member: reply.id });
+  await bump(reply.kind === "emoji" ? { "x:react": 1, [`x:r:${reply.emoji}`]: 1 } : { "x:reply": 1 });
   return { reply: shapeReply(reply, uid) };
 }
 
@@ -327,6 +332,7 @@ export async function report(uid, { postId, replyId, why }) {
     text: (target.text || (target.emoji ? `[emoji: ${target.emoji}]` : "")).slice(0, 4000),
     why: String(why || "").slice(0, 300),
   });
+  await bump({ "x:report": 1 });
   return { ok: true };
 }
 
@@ -357,6 +363,7 @@ export async function submitAppeal(uid, { said, meaning, why, image }) {
   user.appealId = appeal.id;
   user.appealStatus = "open";
   await db().set(k.user(uid), user);
+  await bump({ "x:appeal": 1 });
   return { ok: true };
 }
 
@@ -369,12 +376,13 @@ async function many(zkey, keyFn, count = 100) {
 }
 
 export async function adminOverview() {
-  const [pending, flags, appeals, blockedIds, recent] = await Promise.all([
+  const [pending, flags, appeals, blockedIds, recent, showing] = await Promise.all([
     many(k.pending, k.post),
     many(k.flags, k.flag, 200),
     many(k.appeals, k.appeal),
     db().zrange(k.blocked, 0, 199, { rev: true }),
     many(k.pub, k.post, 50),
+    db().zcard(k.pub),
   ]);
   const blockedUsers = blockedIds.length ? (await db().mget(...blockedIds.map(k.user))).filter(Boolean) : [];
   const blocked = blockedUsers
@@ -392,6 +400,7 @@ export async function adminOverview() {
     flags,
     appeals: appeals.map((a) => ({ ...a, flagged: (a.strikes || []).map((s) => byId[s.flagId]).filter(Boolean) })),
     blocked,
+    showing,
     recent: recent.map((p) => ({ id: p.id, username: p.username, text: p.text, createdAt: p.createdAt, sensitive: p.sensitive })),
   };
 }

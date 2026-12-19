@@ -83,7 +83,8 @@ You don't need to touch the design to change words. The main content lives in:
 ### The Survey page
 
 The habit check-in runs entirely in the visitor's browser. **It does not save
-or send any answers anywhere**, and the page says so. Each question belongs to
+or send any answers anywhere**, and the page says so. The site only counts that
+a check-in was started or finished (see section 5). Each question belongs to
 one of six areas, and each area lists the conditions its habits can stem from
 (linked to the matching entry on the Information page).
 
@@ -140,7 +141,7 @@ speed) is in `app/components/mode-switch.css`.
 Fun mode remembers the visitor's choices **on their own device only** (in the
 browser's local storage under the names `etm-fun-v1`, `etm-stars-v1` for lucky
 stars and unlocked items, and `etm-profile-v1` for the Sprinkle Profile mood and
-visit counter). Nothing is sent anywhere.
+visit counter). The settings themselves are never sent anywhere; the site only adds anonymous daily totals (section 5).
 
 #### The Play page (mini-games)
 
@@ -259,7 +260,8 @@ send an appeal (what they said, what they meant, why they should be let back, an
 an optional screenshot) on `/experiences/appeal`.
 
 **The site owner's page:** `/admin` (not linked anywhere, hidden from search
-engines). Sign in with the admin password to see:
+engines). Sign in with the admin password. It is a full dashboard (section 5);
+its **Experiences** section has the moderation lists:
 
 - **Waiting** — posts that may be graphic: Approve (shows blurred), Remove, or
   Remove + rule break.
@@ -297,7 +299,60 @@ switches devices gets a new ID, so blocks are per device.
 
 ---
 
-## 5. Before you submit — quick checklist
+## 5. The admin dashboard and the site's counts
+
+`/admin` opens a dashboard for the site owner (sign in with `ADMIN_PASSWORD`).
+It takes over the whole screen, works on phones (a tab bar at the bottom), and
+has a time range for every number: **Today, 7 days, 30 days, All time**.
+
+- **Overview** — visits, page views, stars, check-ins and posts at a glance;
+  what's waiting for you (posts to approve, flags, appeals); a **visits
+  calendar** (each day shaded by visits; tap a day for that day's numbers);
+  visits, page views or stars per day; and three rings: how much of the site
+  is seen in fun mode, how many check-ins get finished, and how often game
+  answers are right.
+- **Visitors** — pages people open, phones/tablets/computers, new and
+  returning visitors, normal site vs fun mode, and taps on help lines, the
+  Google Form and outside links.
+- **Games & stars** — **stars earned by everyone, all together**, each game
+  (opened, rounds started, right, missed, finished; Chill Corner pops and
+  breaths), Trade Market trades and stars spent, themes picked, stickers tapped
+  and songs played.
+- **Survey** — check-ins started and finished, and Google Form opens. The
+  check-in's answers never leave the visitor's device, and Google Form answers
+  stay in Google Forms (the form's Responses tab).
+- **Experiences** — posts, posts held for review, replies, emoji reactions,
+  new usernames, reports, rule breaks, appeals, the favorite reactions, and the
+  moderation lists.
+- The **⋮** menu: refresh, **download every day as a spreadsheet** (CSV, for
+  the capstone write-up), **don't count this device** (so your own testing
+  doesn't add up), view the site, sign out. The bell jumps to anything waiting.
+
+**How counting works (and what it never does):** the browser sends small
+batches of counts to `/api/stats`, and the server adds them to one total per
+day (in New York time) in the same Upstash database as the Experiences page.
+Only totals are kept: no names, accounts, IDs, internet addresses or survey
+answers. Two small notes stay on the device: when it last visited (a new visit
+starts after 30 minutes away) and whether it has visited before. Not counted:
+browsers that ask not to be tracked (Global Privacy Control / Do Not Track),
+search-engine bots, devices switched off in the ⋮ menu, and the owner while
+signed in to `/admin`. The footer tells visitors this in one line. Counts are
+best effort: someone determined could add fake counts, so treat them as a
+good picture, not an exact record. Counting began on Dec 18, 2026 (Experiences
+posts made before that were added in once, on their own days).
+
+- What is counted, and the limits on it: `app/lib/stats/events.js`
+- The browser side: `app/stats/track.js` (and `app/stats/SiteStats.js` for page views and links)
+- The server side: `app/api/stats/route.js` and `app/lib/stats/store.js`
+- The dashboard: `app/admin/` (`AdminClient.js`, `charts.js`, `data.js`, `admin.css`)
+
+Each page view uses a few database commands. Upstash's free plan allows
+hundreds of thousands a month, which is plenty for a school project; if the site
+ever gets very busy, Vercel → Storage shows how much is used.
+
+---
+
+## 6. Before you submit — quick checklist
 
 - [ ] Show the survey questions to your capstone advisor or a school
       counselor before sharing the page, since the topic is sensitive.

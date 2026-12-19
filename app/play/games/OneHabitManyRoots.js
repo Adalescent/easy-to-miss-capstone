@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import GameShell from "../GameShell";
 import { buildRootsGame, checkRoots, quoted, NAME } from "../logic";
 import { disorders } from "../../data/disorders";
+import { track } from "../../stats/track";
 
 const ROUNDS = 5;
 const names = (ids) => ids.map((id) => NAME[id]).join(", ");
@@ -34,6 +35,7 @@ export default function OneHabitManyRoots({ fx, addStars, onExit }) {
     setResult(null);
     setLog([]);
     setPhase("play");
+    track("g", "roots", "play");
   }
 
   function toggle(id) {
@@ -47,6 +49,7 @@ export default function OneHabitManyRoots({ fx, addStars, onExit }) {
     const r = checkRoots(round.truth, picks);
     setResult(r);
     setLog((l) => [...l, { found: r.right.length, total: round.truth.length, perfect: r.perfect }]);
+    track("g", "roots", r.perfect ? "right" : "wrong");
     addStars(r.right.length + (r.perfect ? 1 : 0));
     if (r.perfect) {
       fx.sfx("good");
@@ -59,6 +62,7 @@ export default function OneHabitManyRoots({ fx, addStars, onExit }) {
   function next() {
     if (i + 1 >= rounds.length) {
       setPhase("end");
+      track("g", "roots", "done");
       fx.sfx("win");
       fx.burst({ x: window.innerWidth / 2, y: window.innerHeight / 3 }, 26);
     } else {

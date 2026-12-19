@@ -5,6 +5,7 @@ import Link from "next/link";
 import GameShell from "../GameShell";
 import { buildMatchDeck, NAME } from "../logic";
 import { matchLabels } from "../../data/games";
+import { track } from "../../stats/track";
 
 const PAIRS = 6;
 
@@ -31,6 +32,7 @@ export default function MemoryMatch({ fx, addStars, onExit }) {
     setMatched([]);
     setMoves(0);
     setNote("");
+    track("g", "memory", "play");
   }
 
   function flip(idx, el) {
@@ -60,9 +62,11 @@ export default function MemoryMatch({ fx, addStars, onExit }) {
       const found = [...matched, card.pairId];
       setMatched(found);
       setOpen([]);
+      track("g", "memory", "right");
       addStars(1);
       fx.burst(el, 10);
       if (found.length === deck.length / 2) {
+        track("g", "memory", "done");
         fx.sfx("win");
         fx.burst({ x: window.innerWidth / 2, y: window.innerHeight / 3 }, 26);
         setNote(`You found all ${found.length} pairs in ${tries} ${tries === 1 ? "try" : "tries"}!`);
@@ -71,6 +75,7 @@ export default function MemoryMatch({ fx, addStars, onExit }) {
         setNote(`Match! ${NAME[card.pairId]} goes with “${matchLabels[card.pairId]}”.`);
       }
     } else {
+      track("g", "memory", "wrong");
       fx.sfx("flip");
       setOpen([open[0], idx]);
       setNote(`Not a match: ${first.text} and ${card.text}. Flip another card to keep going.`);

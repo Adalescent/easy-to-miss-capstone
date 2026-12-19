@@ -11,6 +11,7 @@ import SignSorter from "./games/SignSorter";
 import MemoryMatch from "./games/MemoryMatch";
 import OneHabitManyRoots from "./games/OneHabitManyRoots";
 import ChillCorner from "./games/ChillCorner";
+import { track } from "../stats/track";
 
 function Icon({ children }) {
   return (
@@ -168,7 +169,7 @@ export default function PlayClient() {
             <ul className="game-tiles">
               {GAMES.map((g) => (
                 <li key={g.id}>
-                  <button type="button" id={`tile-${g.id}`} className="game-tile" onClick={() => setGameId(g.id)}>
+                  <button type="button" id={`tile-${g.id}`} className="game-tile" onClick={() => { track("g", g.id, "open"); setGameId(g.id); }}>
                     <span className="game-tile-icon">{g.icon}</span>
                     <span className="game-tile-body">
                       <span className="game-tile-title">{g.title}</span>

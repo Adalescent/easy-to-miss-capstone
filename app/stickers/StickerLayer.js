@@ -6,6 +6,7 @@ import { useFun } from "../fun/FunProvider";
 import useFx from "../fun/useFx";
 import { STICKERS, StickerArt } from "./art";
 import "./stickers.css";
+import { track } from "../stats/track";
 
 /*
   Clickable stickers in fun mode (they can be turned off in Fun settings).
@@ -21,12 +22,13 @@ export function Sticker({ name, style, className = "", tabIndex = 0, onFocus }) 
   const timer = useRef(0);
   const s = STICKERS[name];
   const onClick = useCallback(() => {
+    track("sticker", name);
     sfx("pop");
     if (lively) burst(ref.current, 10);
     setPlaying((n) => n + 1);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setPlaying(0), 1400);
-  }, [sfx, burst, lively]);
+  }, [sfx, burst, lively, name]);
   useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <button

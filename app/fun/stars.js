@@ -2,13 +2,15 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { STARS_KEY, EMPTY_WALLET, int, readWallet } from "./wallet";
+import { track } from "../stats/track";
 
 export { STARS_KEY };
 
 /*
   The lucky-star wallet: stars earned in the games, and what has been bought
   in the Trade Market with them. It is kept on this device only (localStorage),
-  like the fun settings; nothing is sent anywhere.
+  like the fun settings. The site only adds each star earned and each trade to
+  its anonymous daily totals (app/stats/track.js).
 */
 
 const EMPTY = EMPTY_WALLET;
@@ -52,6 +54,7 @@ export function useStars() {
     if (!k) return;
     const w = snapshot();
     write({ ...w, balance: w.balance + k, earned: w.earned + k });
+    for (let i = 0; i < k; i++) track("stars");
   }, []);
 
   /** Buys a Trade Market item. Returns "ok", "owned" or "short". */
@@ -60,6 +63,7 @@ export function useStars() {
     if (w.owned.includes(item.id)) return "owned";
     if (w.balance < item.price) return "short";
     write({ ...w, balance: w.balance - item.price, owned: [...w.owned, item.id] });
+    track("trade", item.id);
     return "ok";
   }, []);
 

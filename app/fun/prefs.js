@@ -1,6 +1,7 @@
 // Settings for divergent-interactive ("fun") mode.
 //
-// They are saved in this browser only (localStorage) and never sent anywhere.
+// They are saved in this browser only (localStorage) and never sent anywhere
+// (picking a theme only adds one to an anonymous daily total, see app/stats/track.js).
 // The tiny BOOT_SCRIPT at the bottom runs before the page is painted, so a
 // returning visitor never sees a flash of the plain site before their theme.
 

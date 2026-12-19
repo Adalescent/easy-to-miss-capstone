@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { isConfigured, db } from "../../lib/exp/db";
 import { isAdmin, adminIsSetUp, checkAdminPassword, adminCookie, ADMIN_COOKIE, ipKey, sameOrigin } from "../../lib/exp/auth";
 import * as S from "../../lib/exp/service";
+import { readStats } from "../../lib/stats/store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -16,7 +17,8 @@ export async function GET(request) {
   try {
     const img = new URL(request.url).searchParams.get("appealImage");
     if (img) return json({ image: await S.adminAppealImage(img) });
-    return json({ setup, signedIn: true, ...(await S.adminOverview()) });
+    const [overview, stats] = await Promise.all([S.adminOverview(), readStats()]);
+    return json({ setup, signedIn: true, ...overview, stats });
   } catch (e) {
     console.error("admin api", e);
     return json({ error: "Couldn't load the admin page data." }, 500);

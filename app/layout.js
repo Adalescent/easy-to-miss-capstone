@@ -10,6 +10,7 @@ import { BOOT_SCRIPT } from "./fun/prefs";
 import ModeSwitch from "./components/ModeSwitch";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import SiteStats from "./stats/SiteStats";
 
 export const metadata = {
   title: {
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
           </div>
           <FunPanel />
           <FunEffects />
+          <SiteStats />
         </FunProvider>
       </body>
     </html>

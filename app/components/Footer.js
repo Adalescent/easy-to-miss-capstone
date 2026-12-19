@@ -42,6 +42,10 @@ export default function Footer() {
           health condition. If you are worried about yourself or someone else,
           please reach out to a qualified provider or one of the resources above.
         </p>
+        <p className="disclaimer">
+          Visits, game plays and check-ins are counted only as anonymous daily
+          totals: no names, accounts, survey answers or tracking cookies.
+        </p>
       </div>
     </footer>
   );

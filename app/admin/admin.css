@@ -1,23 +1,493 @@
-/* The site owner's page. Plain and practical. */
-.adm { max-width: 900px; }
-.adm h1 { font-size: 2rem; margin-bottom: 6px; }
-.adm-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 18px; }
-.adm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 22px; }
-.adm-tabs button {
-  font: inherit; font-weight: 600; font-size: 0.92rem; padding: 8px 14px; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+/*
+  The site owner's dashboard. Styled after Nykayla's reference: a cream app
+  window on a dusty mauve background, dusty-pink panels with cream pills,
+  and plum tiles with percentage rings. Font: Lexend (made for easy reading).
+
+  Everything is scoped under #etm-admin so the site's normal and fun-mode
+  styles can't leak in.
+*/
+
+/* ---- while the dashboard is open, the site's own menu, footer and fun extras step aside ---- */
+body:has(#etm-admin) *:not(:has(#etm-admin)):not(#etm-admin):not(#etm-admin *) { display: none !important; }
+body:has(#etm-admin) :is(.site-frame, .site-body, main, .page-enter):has(#etm-admin) {
+  display: contents !important;
+  animation: none !important;
 }
-.adm-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--card); }
-.adm-count { display: inline-block; min-width: 1.6em; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--rose); color: #fff; font-size: 0.8rem; }
-.adm-list { display: grid; gap: 14px; }
-.adm-item { padding: 16px 18px; }
-.adm-item h3 { font-family: var(--body); font-size: 1rem; margin: 0 0 4px; }
-.card .adm-meta, .adm-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
-.adm-text { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; max-height: 16rem; overflow-y: auto; margin: 8px 0; font-size: 0.95rem; }
-.adm-label { font-weight: 700; font-size: 0.85rem; color: var(--ink); margin: 10px 0 2px; }
-.adm-pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--amber-soft); color: var(--ink); margin-right: 6px; }
-.adm-pill.is-red { background: var(--rose-soft); }
-.adm-shot { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; }
-.adm-empty { color: var(--muted); }
-.adm-login { max-width: 420px; }
-.adm-login input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); }
+body:has(#etm-admin) :is(.site-frame, .site-body, main, .page-enter):has(#etm-admin)::before,
+body:has(#etm-admin) :is(.site-frame, .site-body, main, .page-enter):has(#etm-admin)::after,
+body:has(#etm-admin)::before,
+body:has(#etm-admin)::after { display: none !important; content: none !important; }
+html:has(#etm-admin),
+body:has(#etm-admin) {
+  background: #C9AFC4 !important;
+  background-image: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  scroll-padding-top: 0 !important;
+}
+
+#etm-admin {
+  --bg: #C9AFC4;
+  --app: #F8F1E9;
+  --side: #F1E6DC;
+  --panel: #ECDFE5;
+  --pill: #FBF6F0;
+  --line: #D9C5D1;
+  --ink: #45283F;
+  --text: #4F334A;
+  --muted: #694D63;
+  --tile: #7A5576;
+  --tile-ink: #FFF8EF;
+  --hot: #A8385A;
+  /* chart colors (checked for colorblind safety and contrast): plum, gold, teal-blue, coral */
+  --c1: #874A80;
+  --c2: #AD7206;
+  --c3: #0A86A8;
+  --c4: #D0506F;
+  font-family: "Lexend", ui-rounded, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  cursor: auto;
+  -webkit-font-smoothing: antialiased;
+}
+#etm-admin *, #etm-admin *::before, #etm-admin *::after { box-sizing: border-box; }
+#etm-admin :is(h1, h2, h3, p, ul, ol, figure) { margin: 0; font-family: inherit; letter-spacing: normal; }
+#etm-admin :is(h1, h2, h3) { color: var(--ink); font-weight: 500; line-height: 1.25; }
+#etm-admin ul { list-style: none; padding: 0; }
+#etm-admin button { font: inherit; color: inherit; cursor: pointer; }
+#etm-admin button:disabled { cursor: default; }
+#etm-admin a { color: var(--c1); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#etm-admin a:hover { color: var(--ink); }
+#etm-admin :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+#etm-admin .adm-icon { flex: none; }
+#etm-admin .adm-muted { color: var(--muted); }
+#etm-admin .adm-small { font-size: 0.84rem; margin-top: 10px; }
+#etm-admin .adm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------------- brand ---------------- */
+#etm-admin .adm-brand { font-size: 1.45rem; font-weight: 300; color: var(--ink); letter-spacing: 0.01em; }
+#etm-admin .adm-brand span { font-weight: 600; color: var(--c1); }
+
+/* ---------------- signed-out card ---------------- */
+#etm-admin.adm-solo { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); }
+#etm-admin .adm-solo-card { width: min(440px, 100%); background: var(--app); border-radius: 26px; padding: 30px 28px; display: grid; gap: 12px; box-shadow: 0 30px 60px -32px rgba(69, 40, 63, 0.55); }
+#etm-admin .adm-solo-card h1 { font-size: 1.5rem; font-weight: 400; margin-top: 8px; }
+#etm-admin .adm-login { display: grid; gap: 10px; }
+#etm-admin .adm-login label { font-weight: 500; color: var(--ink); margin-top: 6px; }
+#etm-admin .adm-login input { font: inherit; padding: 11px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--pill); color: var(--text); }
+#etm-admin .adm-login input:focus-visible { border-color: var(--c1); }
+#etm-admin .adm-error { color: var(--hot); font-weight: 500; }
+
+/* ---------------- the app window ---------------- */
+#etm-admin.adm-app { min-height: 100vh; padding: 28px; background: var(--bg); }
+#etm-admin .adm-shell {
+  max-width: 1340px;
+  margin: 0 auto;
+  min-height: calc(100vh - 56px);
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  background: var(--app);
+  border-radius: 30px;
+  box-shadow: 0 34px 70px -38px rgba(69, 40, 63, 0.6);
+}
+
+/* sidebar */
+#etm-admin .adm-side {
+  background: var(--side);
+  border-radius: 30px 0 0 30px;
+  padding: 30px 0 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+#etm-admin .adm-side .adm-brand { padding-right: 18px; }
+#etm-admin .adm-me { display: flex; align-items: center; gap: 12px; padding-right: 18px; }
+#etm-admin .adm-me p { display: grid; line-height: 1.3; font-size: 0.9rem; }
+#etm-admin .adm-me strong { color: var(--ink); font-weight: 500; }
+#etm-admin .adm-me span { color: var(--muted); font-size: 0.82rem; }
+#etm-admin .adm-avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  font-size: 1.35rem; font-weight: 500; color: var(--tile-ink);
+  background: radial-gradient(circle at 35% 30%, #E7A2B6, var(--tile) 70%);
+  box-shadow: 0 0 0 4px var(--pill), 0 0 0 5px var(--line);
+}
+#etm-admin .adm-nav { display: grid; gap: 4px; }
+#etm-admin .adm-nav button {
+  display: flex; align-items: center; gap: 12px;
+  border: 0; background: transparent; text-align: left;
+  padding: 11px 16px; border-radius: 16px 0 0 16px;
+  color: var(--text); font-size: 0.95rem;
+}
+#etm-admin .adm-nav button:hover { background: rgba(255, 255, 255, 0.45); }
+#etm-admin .adm-nav button[aria-current="page"] { background: var(--app); color: var(--ink); font-weight: 500; }
+#etm-admin .adm-nav button[aria-current="page"] .adm-icon { color: var(--c1); }
+#etm-admin .adm-nav span:not(.adm-badge) { flex: 1; }
+#etm-admin .adm-badge {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: 999px; background: var(--hot); color: #fff; font-size: 0.76rem; font-weight: 600; margin-left: 6px;
+}
+#etm-admin .adm-side-foot { margin-top: auto; display: grid; gap: 2px; padding-right: 18px; }
+#etm-admin .adm-sidelink {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px;
+  border: 0; background: transparent; color: var(--text); text-decoration: none; font-size: 0.92rem; text-align: left;
+}
+#etm-admin .adm-sidelink:hover { background: rgba(255, 255, 255, 0.45); color: var(--ink); }
+
+/* header */
+#etm-admin .adm-body { padding: 28px 30px 34px; min-width: 0; }
+#etm-admin .adm-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+#etm-admin .adm-hello h1 { font-size: 1.9rem; font-weight: 300; text-transform: uppercase; letter-spacing: 0.03em; }
+#etm-admin .adm-hello p { margin-top: 2px; font-size: 0.92rem; }
+#etm-admin .adm-tools { display: flex; align-items: center; gap: 8px; }
+#etm-admin .adm-seg {
+  display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px;
+  background: var(--panel); border: 1.5px solid var(--line);
+}
+#etm-admin .adm-seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; color: var(--text); white-space: nowrap; }
+#etm-admin .adm-seg button:hover { background: rgba(255, 255, 255, 0.55); }
+#etm-admin .adm-seg button[aria-pressed="true"] { background: var(--pill); color: var(--ink); font-weight: 500; box-shadow: 0 1px 0 var(--line); }
+#etm-admin .adm-seg.is-small { padding: 3px; border-width: 1px; }
+#etm-admin .adm-seg.is-small button { padding: 5px 11px; font-size: 0.82rem; }
+#etm-admin .adm-iconbtn {
+  position: relative; display: grid; place-items: center; width: 42px; height: 42px;
+  border-radius: 50%; border: 0; background: transparent; color: var(--ink);
+}
+#etm-admin .adm-iconbtn:hover:not(:disabled) { background: var(--panel); }
+#etm-admin .adm-iconbtn:disabled { opacity: 0.35; }
+#etm-admin .adm-dot {
+  position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 999px; background: var(--hot); color: #fff; font-size: 0.7rem; font-weight: 600;
+  display: grid; place-items: center; box-shadow: 0 0 0 2px var(--app);
+}
+#etm-admin .adm-menu { position: relative; }
+#etm-admin .adm-menu-list {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: 290px;
+  background: var(--pill); border: 1.5px solid var(--line); border-radius: 18px; padding: 6px;
+  box-shadow: 0 18px 40px -18px rgba(69, 40, 63, 0.5);
+  display: grid;
+}
+#etm-admin .adm-menu-list :is(button, a) {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 12px;
+  border: 0; background: transparent; color: var(--text); text-align: left; text-decoration: none; font-size: 0.92rem;
+}
+#etm-admin .adm-menu-list :is(button, a):hover { background: var(--panel); color: var(--ink); }
+#etm-admin .adm-switch { margin-left: auto; width: 34px; height: 20px; border-radius: 999px; background: var(--line); position: relative; flex: none; }
+#etm-admin .adm-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+#etm-admin [aria-checked="true"] .adm-switch { background: var(--c1); }
+#etm-admin [aria-checked="true"] .adm-switch::after { transform: translateX(14px); }
+
+#etm-admin .adm-main:focus { outline: none; }
+
+/* ---------------- panels ---------------- */
+#etm-admin .adm-panel { background: var(--panel); border-radius: 22px; padding: 16px 18px 18px; min-width: 0; }
+#etm-admin .adm-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+#etm-admin .adm-panel-title { font-size: 1rem; font-weight: 500; }
+#etm-admin .adm-chip { font-size: 0.8rem; padding: 3px 11px; border-radius: 999px; background: var(--pill); color: var(--muted); }
+#etm-admin .adm-empty { color: var(--muted); padding: 6px 2px; }
+#etm-admin .adm-note p + p { margin-top: 8px; }
+
+/* rows of pills (At a glance, Waiting for you) */
+#etm-admin .adm-rows { display: grid; gap: 8px; }
+#etm-admin .adm-rowitem {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
+  background: var(--pill); border: 1px solid var(--line); border-radius: 26px; padding: 6px 8px 6px 6px;
+}
+#etm-admin .adm-rowicon {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--panel); color: var(--c1);
+}
+#etm-admin .adm-rowicon.is-small { width: 32px; height: 32px; }
+#etm-admin .adm-rowtext { display: grid; line-height: 1.25; min-width: 0; }
+#etm-admin .adm-rowtext strong { font-weight: 500; color: var(--ink); font-size: 0.93rem; }
+#etm-admin .adm-rowtext span { font-size: 0.8rem; color: var(--muted); }
+#etm-admin .adm-rowvalue { font-size: 1.15rem; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+#etm-admin .adm-go {
+  width: 30px; height: 30px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: var(--tile); color: var(--tile-ink);
+}
+#etm-admin .adm-go:hover { background: var(--ink); }
+#etm-admin .adm-rowitem.is-hot .adm-rowicon { background: #F5D3DD; color: var(--hot); }
+#etm-admin .adm-rowitem.is-hot .adm-rowvalue { color: var(--hot); }
+
+/* ---------------- overview layout ---------------- */
+#etm-admin .adm-ov {
+  display: grid; gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 216px;
+  grid-template-areas:
+    "glance waiting rings"
+    "cal cal rings"
+    "time time rings";
+  align-items: start;
+}
+#etm-admin .adm-glance { grid-area: glance; }
+#etm-admin .adm-waiting { grid-area: waiting; }
+#etm-admin .adm-calpanel { grid-area: cal; }
+#etm-admin .adm-ov .adm-time { grid-area: time; }
+#etm-admin .adm-rings {
+  grid-area: rings; align-self: stretch;
+  background: var(--panel); border: 1.5px solid var(--line); border-radius: 22px; padding: 12px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* ring tiles */
+#etm-admin .adm-ring {
+  background: var(--tile); color: var(--tile-ink); border-radius: 18px; padding: 12px 12px 14px;
+  display: grid; justify-items: center; gap: 4px; text-align: center;
+}
+#etm-admin .adm-ring-label { font-size: 0.92rem; color: var(--tile-ink); }
+#etm-admin .adm-ring svg { width: 112px; height: 112px; }
+#etm-admin .adm-ring-track { fill: none; stroke: rgba(255, 248, 239, 0.2); stroke-width: 10; }
+#etm-admin .adm-ring-arc { fill: none; stroke-width: 10; stroke-linecap: round; }
+#etm-admin .adm-ring.is-coral .adm-ring-arc { stroke: #F59DB1; }
+#etm-admin .adm-ring.is-teal .adm-ring-arc { stroke: #90D5CE; }
+#etm-admin .adm-ring.is-gold .adm-ring-arc { stroke: #F6C760; }
+#etm-admin .adm-ring-value { fill: var(--tile-ink); font-family: inherit; font-size: 21px; font-weight: 400; }
+#etm-admin .adm-ring-note { font-size: 0.78rem; color: #F1DFEA; }
+#etm-admin .adm-seemore {
+  margin-top: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px;
+  padding: 8px 6px; font-size: 0.92rem;
+}
+
+/* ---------------- calendar ---------------- */
+#etm-admin .adm-calwrap { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+#etm-admin .adm-cal { background: var(--pill); border-radius: 18px; padding: 12px 12px 10px; }
+#etm-admin .adm-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+#etm-admin .adm-cal-head .adm-iconbtn { width: 34px; height: 34px; }
+#etm-admin .adm-cal-month { font-weight: 500; color: var(--ink); font-size: 0.95rem; }
+#etm-admin .adm-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+#etm-admin .adm-cal-dow { font-size: 0.72rem; color: var(--muted); text-align: center; padding: 4px 0; }
+#etm-admin .adm-cal-day {
+  position: relative; aspect-ratio: 1; min-height: 32px; border-radius: 10px; border: 1px solid transparent;
+  font-size: 0.82rem; font-variant-numeric: tabular-nums; color: var(--ink); padding: 0;
+}
+#etm-admin .adm-cal-day.is-out { opacity: 0.45; }
+#etm-admin .adm-cal-day:disabled { color: #8F7A8B; background: transparent; }
+#etm-admin :is(.adm-cal-day, .adm-cal-swatch).lv-0 { background: var(--app); border-color: var(--line); }
+#etm-admin :is(.adm-cal-day, .adm-cal-swatch).lv-1 { background: #EED3E3; }
+#etm-admin :is(.adm-cal-day, .adm-cal-swatch).lv-2 { background: #DCB0CD; }
+#etm-admin :is(.adm-cal-day, .adm-cal-swatch).lv-3 { background: #A8689A; color: #fff; }
+#etm-admin :is(.adm-cal-day, .adm-cal-swatch).lv-4 { background: #7A3F72; color: #fff; }
+#etm-admin .adm-cal-day:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--c1); }
+#etm-admin .adm-cal-day.is-on { box-shadow: 0 0 0 2px var(--pill), 0 0 0 4px var(--ink); font-weight: 600; }
+#etm-admin .adm-cal-day.is-today::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+#etm-admin .adm-cal-key { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font-size: 0.74rem; color: var(--muted); }
+#etm-admin .adm-cal-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid transparent; }
+#etm-admin .adm-cal-key .adm-cal-swatch:first-of-type { margin-left: 4px; }
+#etm-admin .adm-cal-key .adm-cal-swatch:last-of-type { margin-right: 4px; }
+
+#etm-admin .adm-daydetail { display: grid; gap: 10px; }
+#etm-admin .adm-dayname { display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--ink); }
+#etm-admin .adm-daynum {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--tile); color: var(--tile-ink); font-size: 1rem;
+}
+#etm-admin .adm-daydetail ul { display: grid; gap: 8px; }
+#etm-admin .adm-daydetail li {
+  display: flex; align-items: center; gap: 12px; background: var(--pill); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 16px 5px 5px;
+}
+#etm-admin .adm-daydetail li > span:last-child { display: grid; line-height: 1.25; }
+#etm-admin .adm-daydetail strong { font-weight: 500; color: var(--ink); font-size: 0.88rem; }
+#etm-admin .adm-daydetail li > span:last-child > span { font-size: 0.82rem; color: var(--muted); }
+
+/* ---------------- column chart ---------------- */
+#etm-admin .adm-chart-box { position: relative; min-height: 210px; touch-action: pan-y; }
+#etm-admin .adm-chart-box svg { display: block; overflow: visible; }
+#etm-admin .adm-grid { stroke: #D6C1CE; stroke-width: 1; }
+#etm-admin .adm-axis { fill: var(--muted); font-size: 11px; font-family: inherit; }
+#etm-admin .adm-col { fill: var(--c1); transition: opacity 0.12s; }
+#etm-admin .adm-col-off { stroke: #BFA9B9; stroke-width: 2; stroke-linecap: round; }
+#etm-admin .is-dim .adm-col { opacity: 0.4; }
+#etm-admin .adm-cross { stroke: var(--muted); stroke-width: 1; opacity: 0.5; }
+#etm-admin .adm-tip {
+  position: absolute; top: -4px; transform: translateX(-50%); pointer-events: none; z-index: 2;
+  background: var(--ink); color: var(--tile-ink); border-radius: 10px; padding: 6px 10px;
+  display: grid; font-size: 0.8rem; line-height: 1.3; white-space: nowrap;
+}
+#etm-admin .adm-tip strong { font-weight: 500; }
+#etm-admin .adm-textbtn {
+  border: 0; background: transparent; padding: 6px 0 0; color: var(--c1);
+  text-decoration: underline; text-underline-offset: 3px; font-size: 0.85rem;
+}
+#etm-admin .adm-tablewrap { overflow-x: auto; margin-top: 8px; border-radius: 14px; background: var(--pill); }
+#etm-admin .adm-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+#etm-admin .adm-table :is(th, td) { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+#etm-admin .adm-table :is(th:first-child) { text-align: left; }
+#etm-admin .adm-table thead th { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+#etm-admin .adm-table tbody th { font-weight: 500; color: var(--ink); }
+#etm-admin .adm-table tr:last-child :is(th, td) { border-bottom: 0; }
+#etm-admin .adm-table .adm-left { text-align: left; color: var(--muted); }
+#etm-admin .adm-table.is-wide { min-width: 560px; }
+
+/* ---------------- ranked bars, split bars ---------------- */
+#etm-admin .adm-bars { display: grid; gap: 10px; }
+#etm-admin .adm-bars li { display: grid; grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); align-items: center; gap: 12px; }
+#etm-admin .adm-bars-name { font-size: 0.88rem; color: var(--ink); }
+#etm-admin .adm-bars-name small { color: var(--muted); }
+#etm-admin .adm-bars-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#etm-admin .adm-bars-fill { height: 14px; background: var(--c1); border-radius: 0 4px 4px 0; flex: none; max-width: calc(100% - 72px); }
+#etm-admin .adm-bars-val { font-size: 0.84rem; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+#etm-admin .adm-split-bar { display: flex; gap: 2px; height: 18px; }
+#etm-admin .adm-split-seg { min-width: 4px; }
+#etm-admin .adm-split-seg:first-child { border-radius: 4px 0 0 4px; }
+#etm-admin .adm-split-seg:last-child { border-radius: 0 4px 4px 0; }
+#etm-admin .adm-split-seg:only-child { border-radius: 4px; }
+#etm-admin :is(.adm-split-seg, .adm-swatch).is-c1 { background: var(--c1); }
+#etm-admin :is(.adm-split-seg, .adm-swatch).is-c2 { background: var(--c2); }
+#etm-admin :is(.adm-split-seg, .adm-swatch).is-c3 { background: var(--c3); }
+#etm-admin :is(.adm-split-seg, .adm-swatch).is-c4 { background: var(--c4); }
+#etm-admin .adm-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 0.86rem; }
+#etm-admin .adm-legend li { display: flex; align-items: center; gap: 6px; }
+#etm-admin .adm-legend strong { font-weight: 500; color: var(--ink); }
+#etm-admin .adm-swatch { width: 12px; height: 12px; border-radius: 3px; }
+
+/* ---------------- other views ---------------- */
+#etm-admin .adm-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+#etm-admin .adm-span2 { grid-column: 1 / -1; }
+#etm-admin .adm-stack { display: grid; gap: 18px; }
+#etm-admin .adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+#etm-admin .adm-stats.is-tight { margin-bottom: 14px; }
+#etm-admin .adm-stat { background: var(--panel); border-radius: 18px; padding: 14px 16px; }
+#etm-admin .adm-panel .adm-stat { background: var(--pill); }
+#etm-admin .adm-stat-label { font-size: 0.85rem; color: var(--muted); }
+#etm-admin .adm-stat-value { font-size: 1.7rem; font-weight: 400; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+#etm-admin .adm-stat-note { font-size: 0.78rem; color: var(--muted); }
+#etm-admin .adm-big { font-size: 1.7rem; color: var(--ink); margin-bottom: 12px; }
+#etm-admin .adm-big span { font-size: 0.9rem; color: var(--muted); }
+
+#etm-admin .adm-hero {
+  display: flex; align-items: center; gap: 20px; border-radius: 24px; padding: 22px 26px;
+  background: var(--tile); color: var(--tile-ink);
+}
+#etm-admin .adm-hero h2 { color: var(--tile-ink); font-weight: 400; font-size: 1rem; }
+#etm-admin .adm-hero-value { font-size: 3.1rem; font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#etm-admin .adm-hero p:last-child { color: #F1DFEA; font-size: 0.9rem; }
+#etm-admin .adm-hero-icon {
+  width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: #F6C760; color: var(--ink);
+}
+#etm-admin .adm-hero-icon svg { fill: currentColor; }
+
+#etm-admin .adm-reacts { display: flex; flex-wrap: wrap; gap: 10px; }
+#etm-admin .adm-reacts li {
+  display: flex; align-items: center; gap: 8px; background: var(--pill); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 14px 4px 4px; font-size: 0.88rem;
+}
+#etm-admin .adm-reacts strong { font-weight: 500; color: var(--ink); }
+#etm-admin .exp-emoji { display: inline-grid; width: 34px; height: 34px; place-items: center; }
+#etm-admin .exp-emoji :is(svg, img) { width: 100%; height: 100%; }
+
+/* ---------------- moderation ---------------- */
+#etm-admin .adm-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+#etm-admin .adm-subtabs button {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--pill); font-size: 0.9rem; color: var(--text);
+}
+#etm-admin .adm-subtabs button[aria-pressed="true"] { background: var(--tile); border-color: var(--tile); color: var(--tile-ink); }
+#etm-admin .adm-subtabs .adm-badge { margin-left: 2px; }
+#etm-admin .adm-msg { background: var(--pill); border-left: 4px solid var(--c1); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+#etm-admin .adm-list { display: grid; gap: 12px; }
+#etm-admin .adm-card { background: var(--pill); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+#etm-admin .adm-card h3 { font-size: 1rem; margin-bottom: 4px; }
+#etm-admin .adm-meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 8px; }
+#etm-admin .adm-text {
+  white-space: pre-wrap; overflow-wrap: anywhere; background: var(--app); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px; max-height: 16rem; overflow-y: auto; margin: 8px 0; font-size: 0.93rem;
+}
+#etm-admin .adm-label { font-weight: 500; font-size: 0.85rem; color: var(--ink); margin: 10px 0 2px; }
+#etm-admin .adm-pill { display: inline-block; font-size: 0.76rem; font-weight: 500; padding: 2px 9px; border-radius: 999px; background: #F6E2B9; color: var(--ink); margin-right: 8px; vertical-align: 2px; }
+#etm-admin .adm-pill.is-red { background: #F5D3DD; }
+#etm-admin .adm-shot { max-width: 100%; border-radius: 12px; border: 1px solid var(--line); margin-top: 8px; }
+#etm-admin .adm-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#etm-admin .adm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--app);
+  color: var(--ink); font-size: 0.9rem; font-weight: 500;
+}
+#etm-admin .adm-btn:hover:not(:disabled) { border-color: var(--c1); }
+#etm-admin .adm-btn:disabled { opacity: 0.5; }
+#etm-admin .adm-btn.is-primary { background: var(--tile); border-color: var(--tile); color: var(--tile-ink); }
+#etm-admin .adm-btn.is-primary:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+#etm-admin .adm-btn.is-danger { background: #9A3153; border-color: #9A3153; color: #fff; }
+#etm-admin .adm-btn.is-danger:hover { background: #7C2441; border-color: #7C2441; }
+
+/* ---------------- phone tab bar (hidden on wide screens) ---------------- */
+#etm-admin .adm-tabbar { display: none; }
+
+/* ---------------- smaller screens ---------------- */
+@media (max-width: 1200px) {
+  #etm-admin .adm-ov {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "rings rings"
+      "glance waiting"
+      "cal cal"
+      "time time";
+  }
+  #etm-admin .adm-rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #etm-admin .adm-seemore { grid-column: 1 / -1; margin-top: 0; }
+}
+
+@media (max-width: 960px) {
+  #etm-admin.adm-app { padding: 0; }
+  #etm-admin .adm-shell { grid-template-columns: minmax(0, 1fr); border-radius: 0; min-height: 100vh; box-shadow: none; }
+  #etm-admin .adm-side { display: none; }
+  #etm-admin .adm-body { padding: 18px 16px calc(96px + env(safe-area-inset-bottom)); }
+  #etm-admin .adm-tabbar {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 30;
+    background: var(--tile); border-radius: 24px; padding: 6px;
+    box-shadow: 0 14px 30px -12px rgba(69, 40, 63, 0.6);
+  }
+  #etm-admin .adm-tabbar button {
+    position: relative; display: grid; justify-items: center; gap: 2px; border: 0; background: transparent;
+    color: #F1DFEA; padding: 7px 2px; border-radius: 18px; font-size: 0.72rem;
+  }
+  #etm-admin .adm-tabbar button[aria-current="page"] { background: var(--tile-ink); color: var(--ink); font-weight: 500; }
+  #etm-admin .adm-tabbar .adm-dot { top: 2px; right: calc(50% - 22px); box-shadow: 0 0 0 2px var(--tile); }
+  #etm-admin .adm-tabbar :focus-visible { outline-color: var(--tile-ink); }
+  #etm-admin .adm-ov, #etm-admin .adm-grid2 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "rings" "glance" "waiting" "cal" "time";
+  }
+  #etm-admin .adm-calwrap { grid-template-columns: minmax(0, 1fr); }
+  #etm-admin .adm-cal { max-width: 420px; }
+}
+
+@media (max-width: 640px) {
+  /* greeting with the bell and menu beside it, the time range on its own row */
+  #etm-admin .adm-top { gap: 10px 4px; align-items: flex-start; }
+  #etm-admin .adm-hello { flex: 1 1 0; min-width: 0; }
+  #etm-admin .adm-hello h1 { font-size: 1.45rem; }
+  #etm-admin .adm-tools { display: contents; }
+  #etm-admin .adm-tools .adm-seg { order: 3; flex: 1 1 100%; }
+  #etm-admin .adm-tools .adm-seg button { flex: 1; padding: 7px 2px; font-size: 0.84rem; }
+  #etm-admin .adm-tools .adm-iconbtn { width: 38px; height: 38px; }
+  #etm-admin .adm-menu-list { width: min(290px, calc(100vw - 32px)); }
+  #etm-admin .adm-rings { gap: 8px; padding: 8px; }
+  #etm-admin .adm-ring { padding: 10px 6px 10px; border-radius: 14px; }
+  #etm-admin .adm-ring svg { width: 78px; height: 78px; }
+  #etm-admin .adm-ring-label { font-size: 0.78rem; line-height: 1.2; min-height: 2.4em; display: grid; align-items: center; }
+  #etm-admin .adm-ring-note { font-size: 0.7rem; }
+  #etm-admin .adm-panel { padding: 14px 14px 16px; border-radius: 20px; }
+  #etm-admin .adm-rowitem { gap: 10px; }
+  #etm-admin .adm-bars li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #etm-admin .adm-hero { padding: 18px; gap: 14px; }
+  #etm-admin .adm-hero-value { font-size: 2.4rem; }
+  #etm-admin .adm-hero-icon { width: 52px; height: 52px; }
+  #etm-admin .adm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #etm-admin .adm-stat-value { font-size: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #etm-admin * { transition: none !important; }
+}
+@media print {
+  #etm-admin .adm-tabbar, #etm-admin .adm-side, #etm-admin .adm-tools { display: none !important; }
+  #etm-admin.adm-app { padding: 0; background: #fff; }
+}

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { scale, surveyAreas } from "../data/survey";
+import { track } from "../stats/track";
 
 const TOTAL = surveyAreas.length;
 const OFTEN = 2; // "Often" or higher counts as a frequent pattern
@@ -18,12 +19,22 @@ export default function SurveyClient() {
   const [step, setStep] = useState(0); // 0..TOTAL-1 are questions, TOTAL is results
   const [answers, setAnswers] = useState({});
   const cardRef = useRef(null);
+  // Only "a check-in was started / finished" is counted, never the answers.
+  const counted = useRef({ start: false, done: false });
 
   const onResults = step >= TOTAL;
   const area = surveyAreas[step];
 
   function goTo(next) {
     setStep(next);
+    if (next > 0 && !counted.current.start) {
+      counted.current.start = true;
+      track("sv", "start");
+    }
+    if (next >= TOTAL && !counted.current.done) {
+      counted.current.done = true;
+      track("sv", "done");
+    }
     // Wait for the new step to render, then bring it into view.
     requestAnimationFrame(() => {
       const el = cardRef.current;
@@ -34,10 +45,15 @@ export default function SurveyClient() {
   }
 
   function choose(questionId, value) {
+    if (!counted.current.start) {
+      counted.current.start = true;
+      track("sv", "start");
+    }
     setAnswers((prev) => ({ ...prev, [questionId]: value }));
   }
 
   function restart() {
+    counted.current = { start: false, done: false };
     setAnswers({});
     goTo(0);
   }
@@ -113,8 +129,9 @@ export default function SurveyClient() {
         </div>
 
         <p className="survey-note">
-          Private: your answers stay on this page. Nothing is saved or sent,
-          and you can skip any question.
+          Private: your answers stay on this page and are never saved or sent.
+          The site only counts that a check-in was started or finished. You can
+          skip any question.
         </p>
       </div>
     );
