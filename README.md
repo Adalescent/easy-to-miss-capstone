@@ -135,11 +135,12 @@ speed) is in `app/components/mode-switch.css`.
   `app/stickers/StickerLayer.js`.
 - **Fun settings** (the button at the bottom right): theme, Calm or Lively,
   sound on/off, an easier-to-read font, stickers on/off, and **Reset these**.
-- **Play page:** four mini-games (below).
+- **Play page:** four mini-games, and the **Trade Market** (below).
 
 Fun mode remembers the visitor's choices **on their own device only** (in the
-browser's local storage under the name `etm-fun-v1`). Nothing is sent anywhere.
-Playing the games saves nothing at all.
+browser's local storage under the names `etm-fun-v1`, `etm-stars-v1` for lucky
+stars and unlocked items, and `etm-profile-v1` for the Sprinkle Profile mood and
+visit counter). Nothing is sent anywhere.
 
 #### The Play page (mini-games)
 
@@ -151,9 +152,35 @@ All four games are built from the guide's own content and have no timers:
   (uses the six areas from the Survey page).
 - **Chill Corner** — a pop-it board and a slow-breathing bubble. No score.
 
-Stars are counted for the current visit only. The Play page says up front that
-the games are for learning, not for diagnosing, and the mood habit shows the
-988 line.
+Every star earned in a game is a **lucky star**, saved on the device. The Play
+page says up front that the games are for learning, not for diagnosing, and the
+mood habit shows the 988 line.
+
+#### The Trade Market and lucky-star themes
+
+`/play/market` (the "Trade Market" tab on the Play page) is where lucky stars are
+traded for extras. It asks before every trade. Anything unlocked shows up in Fun
+settings under a new **Lucky stars** group (hidden until the first unlock).
+
+- What's for sale and the prices: `app/data/market.js`
+- The wallet (earning, spending, saving): `app/fun/stars.js` and `app/fun/wallet.js`
+- A lucky-star theme is listed in `THEMES` in `app/fun/prefs.js` with
+  `group: "lucky"` and the market item that unlocks it. A theme that hasn't been
+  unlocked can't be turned on (it falls back to Surprise).
+
+**Sprinkle Profile** (50 stars) — a strawberry-milk bakeshop page in the style of
+a 2000s profile page. It changes the whole layout: the site sits in a framed
+window with a striped awning and a banner (two original mascots, Pudding the
+hamster baker and Meringue the lamb), a scrolling welcome ticker, scalloped
+cookie buttons, a profile sidebar (Pudding's picture to pat, a mood picker, a
+visit counter, "Things to do here", a little music player with three original
+tunes made by the browser, a Top 8 of sticker friends, a "Bakery blog" of site
+updates, and blinkies), and a cocoa footer with sprinkles. Files:
+`app/fun/premium/` (`ProfileChrome.js` for the pieces, `art.js` for the
+drawings, `tunes.js` for the songs, `sprinkle.css` for the look) and
+`app/data/updates.js` for the Bakery blog. Music only plays when someone presses
+play. The extra layout boxes (`.site-frame`, `.site-body`) have no effect in any
+other theme or on the normal site.
 
 The games read their content straight from `app/data/disorders.js` and
 `app/data/survey.js`, so editing a sign or a survey question there updates the

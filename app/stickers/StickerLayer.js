@@ -14,7 +14,7 @@ import "./stickers.css";
   Clicking one makes it move (Lively only), shows a little word and, if sound is on, a pop.
 */
 
-function Sticker({ name, style, className = "", tabIndex = 0, onFocus }) {
+export function Sticker({ name, style, className = "", tabIndex = 0, onFocus }) {
   const { sfx, burst, lively } = useFx();
   const [playing, setPlaying] = useState(0);
   const ref = useRef(null);

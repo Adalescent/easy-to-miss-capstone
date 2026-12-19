@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useFun } from "./FunProvider";
 import { THEMES } from "./prefs";
 import { play, unlockSound } from "./sounds";
+import { useStars } from "./stars";
 
 const BRIGHT = THEMES.filter((t) => !t.group);
 const AUTUMN = THEMES.filter((t) => t.group === "autumn");
+const LUCKY = THEMES.filter((t) => t.group === "lucky");
 
 // Little pictures on the autumn theme buttons.
 function ThemeIcon({ name, color }) {
@@ -24,6 +26,13 @@ function ThemeIcon({ name, color }) {
           <path d="M7.5 3.5 H16.5 L19.5 11 H4.5 Z" />
           <rect x="11" y="11" width="2" height="7" />
           <rect x="7" y="18" width="10" height="2.6" rx="1.3" />
+        </g>
+      ) : null}
+      {name === "cupcake" ? (
+        <g fill={color}>
+          <path d="M5 13 H19 L17 21 H7 Z" />
+          <path d="M4.5 12.5 C4 8 8 7.5 9 6 C10 3.5 14 3.5 15 6 C16 7.5 20 8 19.5 12.5 Z" opacity="0.75" />
+          <circle cx="12" cy="3.2" r="1.8" />
         </g>
       ) : null}
       {name === "pumpkin" ? (
@@ -45,6 +54,8 @@ function ThemeIcon({ name, color }) {
 
 export default function FunPanel() {
   const { prefs, reduced, setTheme, setSound, setMotion, setFont, setStickers, reroll, reset } = useFun();
+  const { owned } = useStars();
+  const luckyOwned = LUCKY.filter((t) => owned.includes(t.item));
   const [open, setOpen] = useState(false);
   const buttonRef = useRef(null);
   const panelRef = useRef(null);
@@ -154,6 +165,24 @@ export default function FunPanel() {
               ))}
             </div>
             <p className="fun-hint">Each autumn theme adds its own picture under the menu.</p>
+
+            {luckyOwned.length ? (
+              <>
+                <p className="fun-subhead" id="fun-lucky-label">Lucky stars</p>
+                <div className="fun-themes" role="group" aria-labelledby="fun-lucky-label">
+                  {luckyOwned.map((t) => (
+                    <label className="fun-theme" key={t.id}>
+                      <input type="radio" name="fun-theme" value={t.id} checked={prefs.theme === t.id} onChange={() => setTheme(t.id)} />
+                      <span className="fun-swatch fun-swatch--icon" style={{ background: t.from }}>
+                        <ThemeIcon name={t.icon} color={t.to} />
+                      </span>
+                      <span className="fun-theme-name">{t.name}</span>
+                    </label>
+                  ))}
+                </div>
+                <p className="fun-hint">Unlocked with lucky stars in the Trade Market.</p>
+              </>
+            ) : null}
           </fieldset>
 
           <fieldset className="fun-field">

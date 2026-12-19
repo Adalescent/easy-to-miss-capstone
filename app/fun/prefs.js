@@ -4,6 +4,8 @@
 // The tiny BOOT_SCRIPT at the bottom runs before the page is painted, so a
 // returning visitor never sees a flash of the plain site before their theme.
 
+import { readWallet, STARS_KEY } from "./wallet";
+
 export const STORAGE_KEY = "etm-fun-v1";
 
 export const THEMES = [
@@ -18,8 +20,16 @@ export const THEMES = [
   { id: "autumn-woods", name: "Leafy woods", group: "autumn", icon: "leaf", from: "#FCE09B", to: "#E8620F" },
   { id: "autumn-study", name: "Sunset study", group: "autumn", icon: "lamp", from: "#2B1810", to: "#F4A340" },
   { id: "autumn-harvest", name: "Harvest table", group: "autumn", icon: "pumpkin", from: "#A3181C", to: "#F59E0B" },
+  // Lucky-star themes: bought in the Trade Market (app/data/market.js), then listed under "Lucky stars".
+  { id: "lucky-sprinkle", name: "Sprinkle Profile", group: "lucky", item: "theme-sprinkle-profile", icon: "cupcake", from: "#F9D3E0", to: "#6B4433" },
 ];
 const THEME_IDS = THEMES.map((t) => t.id);
+// lucky-star themes and the Trade Market item that unlocks each one
+const LUCKY_ITEMS = Object.fromEntries(THEMES.filter((t) => t.item).map((t) => [t.id, t.item]));
+export function themeAllowed(theme, owned) {
+  const item = LUCKY_ITEMS[theme];
+  return Boolean(THEME_IDS.includes(theme) && (!item || (owned || []).includes(item)));
+}
 
 export const DEFAULTS = {
   on: false, // the switch in the top-right corner
@@ -34,7 +44,7 @@ export const DEFAULTS = {
 
 // Fonts used only while fun mode is on.
 export const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@400;500;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Silkscreen&display=swap";
 
 export function loadPrefs() {
   try {
@@ -45,7 +55,7 @@ export function loadPrefs() {
       on: s.on === true && typeof s.color === "string" && typeof s.hue === "number",
       hue: typeof s.hue === "number" ? s.hue : null,
       color: typeof s.color === "string" ? s.color : null,
-      theme: THEME_IDS.includes(s.theme) ? s.theme : DEFAULTS.theme,
+      theme: themeAllowed(s.theme, readWallet().owned) ? s.theme : DEFAULTS.theme,
       sound: s.sound === true,
       motion: s.motion === "calm" ? "calm" : "lively",
       font: s.font === true,
@@ -94,6 +104,4 @@ export function applyPrefs(prefs, reducedMotion) {
 }
 
 // Runs in <head> before the first paint. Keep it small and dependency free.
-export const BOOT_SCRIPT = `(function(){try{var s=JSON.parse(localStorage.getItem("${STORAGE_KEY}")||"null");if(!s||s.on!==true||typeof s.color!=="string"||typeof s.hue!=="number")return;var r=document.documentElement;var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;r.setAttribute("data-mode","divergent");r.setAttribute("data-theme",${JSON.stringify(
-  THEME_IDS
-)}.indexOf(s.theme)>-1?s.theme:"surprise");r.setAttribute("data-motion",calm||s.motion==="calm"?"calm":"lively");if(s.font===true)r.setAttribute("data-font","readable");if(s.stickers===false)r.setAttribute("data-stickers","off");r.style.setProperty("--mode-color",s.color);r.style.setProperty("--mode-hue",String(s.hue));var l=document.createElement("link");l.id="etm-fun-fonts";l.rel="stylesheet";l.href="${FONT_URL}";document.head.appendChild(l)}catch(e){}})();`;
+export const BOOT_SCRIPT = `(function(){try{var s=JSON.parse(localStorage.getItem("${STORAGE_KEY}")||"null");if(!s||s.on!==true||typeof s.color!=="string"||typeof s.hue!=="number")return;var r=document.documentElement;var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;r.setAttribute("data-mode","divergent");var t=${JSON.stringify(THEME_IDS)}.indexOf(s.theme)>-1?s.theme:"surprise";var L=${JSON.stringify(LUCKY_ITEMS)};if(L[t]){var w=null;try{w=JSON.parse(localStorage.getItem("${STARS_KEY}")||"null")}catch(e){}if(!w||!Array.isArray(w.owned)||w.owned.indexOf(L[t])<0)t="surprise"}r.setAttribute("data-theme",t);r.setAttribute("data-motion",calm||s.motion==="calm"?"calm":"lively");if(s.font===true)r.setAttribute("data-font","readable");if(s.stickers===false)r.setAttribute("data-stickers","off");r.style.setProperty("--mode-color",s.color);r.style.setProperty("--mode-hue",String(s.hue));var l=document.createElement("link");l.id="etm-fun-fonts";l.rel="stylesheet";l.href="${FONT_URL}";document.head.appendChild(l)}catch(e){}})();`;

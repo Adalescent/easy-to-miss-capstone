@@ -2,7 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./play.css";
+import Link from "next/link";
 import { useFun } from "../fun/FunProvider";
+import { useStars } from "../fun/stars";
+import PlayTabs from "./PlayTabs";
 import useFx from "../fun/useFx";
 import SignSorter from "./games/SignSorter";
 import MemoryMatch from "./games/MemoryMatch";
@@ -80,7 +83,7 @@ export default function PlayClient() {
   const { prefs, setOn } = useFun();
   const fx = useFx();
   const [gameId, setGameId] = useState(null);
-  const [stars, setStars] = useState(0);
+  const { add } = useStars();
   const [bump, setBump] = useState(0);
   const headingRef = useRef(null);
   const lastGame = useRef(null);
@@ -88,9 +91,9 @@ export default function PlayClient() {
 
   const addStars = useCallback((n) => {
     if (n <= 0) return;
-    setStars((s) => s + n);
+    add(n);
     setBump((b) => b + 1);
-  }, []);
+  }, [add]);
 
   // After using the invite button, land on the arcade heading. The page only
   // becomes visible a moment after fun mode switches on, so wait until it is.
@@ -142,17 +145,11 @@ export default function PlayClient() {
       </div>
 
       <div className="play-arcade">
-        <div className="play-bar">
-          <p className="play-note">
-            Short games built from what’s in the guide. No timers, nothing saved, and nothing here can diagnose
-            anything.
-          </p>
-          <p className="play-stars">
-            <span className="play-star" aria-hidden="true" />
-            <span className="sr-only">Stars collected this visit: </span>
-            <span key={bump} className="play-stars-num">{stars}</span>
-          </p>
-        </div>
+        <PlayTabs current="games" bump={bump} />
+        <p className="play-note">
+          Short games built from what&rsquo;s in the guide. No timers, and nothing here can diagnose anything. Every
+          star you earn is a lucky star, saved on this device, to spend in the <Link href="/play/market">Trade Market</Link>.
+        </p>
 
         {current ? (
           <current.Game

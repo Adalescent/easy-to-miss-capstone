@@ -1,0 +1,43 @@
+/* Trade Market (fun mode only, via .play-arcade in play.css) */
+.play-tabs { display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--line); }
+.play-tabs a { padding: 8px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; color: var(--ink); }
+.play-tabs a.is-current { background: var(--ink); color: var(--card); }
+.play-tabs a:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
+.play-stars-label { font-size: 0.85rem; font-weight: 600; margin-left: 2px; }
+
+.mk-shop { position: relative; margin-top: 8px; padding: 34px 22px 22px; border-radius: 22px; background: var(--card); border: 2px solid var(--line); overflow: hidden; }
+.mk-awning { position: absolute; inset: 0 0 auto 0; height: 16px; background: repeating-linear-gradient(90deg, var(--f-bright) 0 28px, color-mix(in srgb, var(--f-bright) 30%, var(--card)) 28px 56px); }
+.mk-awning::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 12px;
+  background:
+    radial-gradient(circle at 14px 0, var(--f-bright) 13px, transparent 13.5px) 0 0 / 56px 12px repeat-x,
+    radial-gradient(circle at 42px 0, color-mix(in srgb, var(--f-bright) 30%, var(--card)) 13px, transparent 13.5px) 0 0 / 56px 12px repeat-x;
+}
+.mk-title { font-size: 1.4rem; margin: 6px 0 16px; }
+.mk-shelf { list-style: none; margin: 0; padding: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; border-bottom: 10px solid color-mix(in srgb, var(--ink) 22%, var(--card)); }
+.mk-item { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.card .mk-item h3, .mk-item h3 { margin: 6px 0 0; font-size: 1.2rem; }
+.mk-preview { border-radius: 14px; overflow: hidden; border: 2px solid var(--line); line-height: 0; }
+.mk-preview-art { width: 100%; height: auto; display: block; }
+.card .mk-kind, .mk-kind { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.card .mk-blurb, .mk-blurb { margin: 2px 0 4px; font-size: 0.95rem; }
+.card .mk-price, .mk-price { margin: 0; font-weight: 800; display: flex; align-items: center; gap: 6px; color: var(--ink); }
+.mk-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 6px; }
+.mk-earn { font-weight: 700; font-size: 0.92rem; }
+.mk-confirm p { margin: 0; font-weight: 600; }
+.card .mk-inuse, .mk-inuse { margin: 0; font-weight: 800; color: var(--ink); background: var(--amber-soft); padding: 8px 14px; border-radius: 999px; }
+.card .mk-msg, .mk-msg { margin: 0; font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+.mk-msg:empty { display: none; }
+.mk-item.is-owned { box-shadow: 0 0 0 3px var(--f-bright, var(--pine)); }
+.mk-soon { border: 2.5px dashed var(--line); border-radius: 18px; align-items: center; justify-content: center; min-height: 220px; color: var(--muted); text-align: center; }
+.mk-soon span { font: 700 2.6rem/1 var(--display); opacity: 0.5; }
+.mk-soon p { margin: 0; font-weight: 700; color: var(--muted); }
+.mk-fine { margin: 16px 0 0; font-size: 0.86rem; color: var(--muted); }
+
+/* on wider screens the items for sale get more room than the empty "coming soon" spots */
+@media (min-width: 760px) {
+  .mk-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mk-item:not(.mk-soon) { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-auto-rows: min-content; column-gap: 16px; }
+  .mk-item:not(.mk-soon) > .mk-preview { grid-row: 1 / span 7; align-self: start; }
+  .mk-item:not(.mk-soon) > :not(.mk-preview) { grid-column: 2; }
+}

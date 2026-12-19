@@ -5,6 +5,7 @@ import FunEffects from "./fun/FunEffects";
 import FunPanel from "./fun/FunPanel";
 import AutumnScene from "./fun/AutumnScene";
 import StickerLayer from "./stickers/StickerLayer";
+import { ProfileBanner, ProfileSidebar } from "./fun/premium/ProfileChrome";
 import { BOOT_SCRIPT } from "./fun/prefs";
 import ModeSwitch from "./components/ModeSwitch";
 import Nav from "./components/Nav";
@@ -29,11 +30,18 @@ export default function RootLayout({ children }) {
       <body>
         <FunProvider>
           <ModeSwitch />
-          <Nav />
-          <AutumnScene />
-          <main>{children}</main>
-          <StickerLayer />
-          <Footer />
+          {/* site-frame and site-body only shape the page in the Sprinkle Profile theme; otherwise they have no box at all */}
+          <div className="site-frame">
+            <ProfileBanner />
+            <Nav />
+            <AutumnScene />
+            <div className="site-body">
+              <main>{children}</main>
+              <ProfileSidebar />
+            </div>
+            <StickerLayer />
+            <Footer />
+          </div>
           <FunPanel />
           <FunEffects />
         </FunProvider>
