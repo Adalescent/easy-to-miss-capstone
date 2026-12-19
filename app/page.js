@@ -25,12 +25,12 @@ export default function Home() {
         <div className="wrap">
           <div className="stats">
             <div className="stat">
-              <div className="num">1 in 8</div>
+              <div className="num">1 in 7</div>
               <div className="cap">
                 people worldwide live with a mental disorder — and many are
                 undiagnosed.
               </div>
-              <div className="src">Source: World Health Organization (2019)</div>
+              <div className="src">Source: World Health Organization (2026)</div>
             </div>
             <div className="stat">
               <div className="num">Most</div>
@@ -90,7 +90,8 @@ export default function Home() {
               <h3>Information</h3>
               <p>
                 The overlooked signs behind common conditions — and what each is
-                often mistaken for.
+                often mistaken for. Plus how the brain learns, history, kinds of
+                help, and the world picture.
               </p>
               <span className="go">Read the field guide →</span>
             </Link>

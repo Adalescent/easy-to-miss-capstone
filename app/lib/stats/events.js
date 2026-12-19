@@ -22,6 +22,10 @@ export function dayKey(time = Date.now()) {
 export const PAGES = [
   ["/", "Home"],
   ["/information", "Information"],
+  ["/information/brain", "Your brain"],
+  ["/information/history", "History"],
+  ["/information/kinds-of-help", "Kinds of help"],
+  ["/information/around-the-world", "Around the world"],
   ["/medical-and-insurance", "Medical & Insurance"],
   ["/survey", "Survey"],
   ["/experiences", "Experiences"],

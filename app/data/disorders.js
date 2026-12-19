@@ -32,8 +32,10 @@ export const disorders = [
       "Being described as “shy” when the experience is closer to dread",
     ],
     mistaken:
-      "Frequently mistaken for aloofness, coldness, or rudeness, when the person is actually overwhelmed.",
-    source: { label: "Noba Project — Social Anxiety", href: "https://nobaproject.com/modules/anxiety-and-related-disorders" },
+      "Frequently mistaken for aloofness, coldness, or rudeness, when the person is actually overwhelmed. Even some doctors and teachers treat it as nothing more than extreme shyness.",
+    fact:
+      "About 12 in 100 Americans have social anxiety disorder at some point in life, it usually starts around age 13, and it often lasts for decades. Very few people with it alone ever get treatment, even though exposure-based therapy works well.",
+    source: { label: "Noba Project — Social Anxiety (Kashdan)", href: "https://nobaproject.com/modules/social-anxiety" },
   },
   {
     id: "depression",
@@ -81,7 +83,7 @@ export const disorders = [
     ],
     mistaken:
       "Commonly labeled as lazy, careless, or “not trying hard enough,” which misses a very treatable condition.",
-    source: { label: "Noba Project — ADHD; Child Mind Institute", href: "https://nobaproject.com/modules/adhd-and-behavior-disorders" },
+    source: { label: "Noba Project — ADHD and Behavior Disorders in Children; Child Mind Institute", href: "https://nobaproject.com/modules/adhd-and-behavior-disorders-in-children" },
   },
   {
     id: "autism",
@@ -97,7 +99,7 @@ export const disorders = [
     ],
     mistaken:
       "Often read as shyness, quirkiness, or rudeness, so support and understanding arrive late — or never.",
-    source: { label: "Noba Project — Autism Spectrum Disorder", href: "https://nobaproject.com/modules/autism-spectrum-disorder" },
+    source: { label: "Noba Project — Autism: Insights from the Study of the Social Brain", href: "https://nobaproject.com/modules/autism-insights-from-the-study-of-the-social-brain" },
   },
   {
     id: "ocd",
@@ -123,13 +125,16 @@ export const disorders = [
       "Dissociation is a disconnection in memory, identity, or the sense of reality, often tied to stress or trauma. Milder forms are common and quietly disruptive, and are seldom recognized for what they are.",
     signs: [
       "“Spacing out” so completely that time or events go missing",
-      "Feeling detached from your own body or emotions",
-      "A sense that surroundings are dreamlike or unreal",
+      "Feeling detached from your own body or emotions, like watching yourself from outside (depersonalization)",
+      "A sense that the world is dreamlike or unreal, like being in a movie (derealization)",
       "Gaps in memory for ordinary daily events",
+      "Vivid dreams, nightmares, or very poor sleep alongside the spacing out",
     ],
     mistaken:
       "Usually chalked up to daydreaming, forgetfulness, or being “scattered.”",
-    source: { label: "Noba Project — Dissociative Disorders", href: "https://nobaproject.com/browse-content" },
+    fact:
+      "Dissociation runs on a scale from everyday daydreaming to rare disorders, which affect roughly 1–3% of people. Researchers have found it rises after even one night without sleep, and fell in patients whose sleep improved, so sleep is worth asking about.",
+    source: { label: "Noba Project — Dissociative Disorders (van Heugten - van der Kloet)", href: "https://nobaproject.com/modules/dissociative-disorders" },
   },
   {
     id: "schizophrenia",
@@ -145,6 +150,46 @@ export const disorders = [
     ],
     mistaken:
       "Early changes are often blamed on stress or a personality shift, so recognition comes later than it should.",
-    source: { label: "Noba Project — Schizophrenia Spectrum Disorders", href: "https://nobaproject.com/modules/schizophrenia-spectrum-disorders" },
+    fact:
+      "Schizophrenia affects about 1 in 300 people worldwide (around 27 million), yet only about 4 in 10 people with psychosis receive formal mental health care.",
+    source: { label: "Noba Project — Schizophrenia Spectrum Disorders; WHO (2026)", href: "https://nobaproject.com/modules/schizophrenia-spectrum-disorders" },
+  },
+  {
+    id: "personality",
+    inGames: false, // the mini-games stay with the original nine conditions
+    name: "Personality Disorders",
+    tag: "Hard to see from inside",
+    overview:
+      "Everyone has personality traits — the usual ways they think, feel, and get along with people. A personality disorder is when those patterns are so strong and long-lasting that they cause real distress or keep getting in the way at school, work, or in relationships. Because the patterns feel like “just who I am,” the person often doesn’t see them as something help could change.",
+    signs: [
+      "The same relationship problems repeating with different people, over years",
+      "Intense, fast-changing emotions and fear of being left (seen in borderline personality disorder)",
+      "Wanting closeness but avoiding people out of fear of criticism (seen in avoidant personality disorder)",
+      "Rigid perfectionism and need for control that makes ordinary tasks hard (seen in obsessive-compulsive personality disorder)",
+    ],
+    mistaken:
+      "Brushed off as “a difficult personality,” drama, or a bad attitude — or assumed to be untreatable. Researchers call that last idea a myth: treatments such as dialectical behavior therapy (DBT) help many people with borderline personality disorder.",
+    fact:
+      "An estimated 10–15% of people meet the criteria for at least one of the ten personality disorders. Many researchers see them as extreme versions of ordinary traits, not a completely separate category.",
+    source: { label: "Noba Project — Personality Disorders (Crego & Widiger)", href: "https://nobaproject.com/modules/personality-disorders" },
+  },
+  {
+    id: "psychopathy",
+    inGames: false, // never used in the games: it isn't something to guess or label from a habit
+    name: "Psychopathy",
+    tag: "Widely misunderstood",
+    overview:
+      "Psychopathy is a personality pattern that one early researcher called a “mask of sanity”: serious emotional differences hidden behind a normal, even charming, surface. Experts today often describe it with three parts — boldness, meanness, and poor self-control — and it is not the same as the antisocial personality disorder diagnosis, which is based mostly on rule-breaking behavior.",
+    signsLabel: "How experts describe it",
+    signs: [
+      "Confidence and charm that can hide shallow emotions",
+      "Little guilt, remorse, or empathy after hurting others",
+      "Bold, fearless risk-taking",
+      "In some young people, early “callous-unemotional” traits, which help clinicians spot kids who need support sooner",
+    ],
+    mistakenLabel: "Often mistaken for",
+    mistaken:
+      "The movie image of a violent killer. Experts point out that violence is the exception, not the rule — some people with these traits live outwardly successful lives — and only a trained clinician can assess it, using tools such as the Psychopathy Checklist. It isn’t a label to put on people we dislike.",
+    source: { label: "Noba Project — Psychopathy (Patrick)", href: "https://nobaproject.com/modules/psychopathy" },
   },
 ];

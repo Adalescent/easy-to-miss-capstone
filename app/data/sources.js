@@ -8,18 +8,28 @@ export const sourceGroups = [
     refs: [
       {
         text:
-          "World Health Organization. (2022). Mental disorders [Fact sheet].",
+          "World Health Organization. (2026, September 11). Mental disorders [Fact sheet].",
         href: "https://www.who.int/news-room/fact-sheets/detail/mental-disorders",
       },
       {
         text:
-          "Project HOPE. (n.d.). The global mental health crisis: 10 numbers to note. [confirm date]",
+          "Schwartz, E. (2024, May 20). The global mental health crisis: 10 numbers to note. Project HOPE. (First published 2020.)",
         href: "https://www.projecthope.org/news-stories/story/the-global-mental-health-crisis-10-numbers-to-note/",
       },
       {
         text:
-          "World Federation for Mental Health. (n.d.). Resources and awareness materials. [confirm date]",
+          "World Federation for Mental Health. (n.d.). World Federation for Mental Health. [confirm date]",
         href: "https://wfmh.global/",
+      },
+      {
+        text:
+          "World Federation for Mental Health. (2024). World Mental Health Day 2024 campaign toolkit brief.",
+        href: "https://mhcc.org.au/wp-content/uploads/2024/06/WFMH-World-Mental-Health-Day-2024-Campaign-Toolkit-Brief.pdf",
+      },
+      {
+        text:
+          "United for Global Mental Health. (n.d.). Mental health support resources. [confirm date]",
+        href: "https://unitedgmh.org/mental-health-support",
       },
     ],
   },
@@ -28,13 +38,23 @@ export const sourceGroups = [
     refs: [
       {
         text:
-          "American Medical Association. (n.d.). Lack of access to evidence-based mental health care poses grave threat. [confirm date]",
+          "Resneck, J., Jr. (2022, November 3). Lack of access to evidence-based mental health care poses grave threat. American Medical Association.",
         href: "https://www.ama-assn.org/about/leadership/lack-access-evidence-based-mental-health-care-poses-grave-threat",
       },
       {
         text:
-          "National Alliance on Mental Illness. (n.d.). Getting help / HelpLine.",
-        href: "https://www.nami.org/help",
+          "National Alliance on Mental Illness. (n.d.). NAMI HelpLine.",
+        href: "https://www.nami.org/nami-helpline/",
+      },
+      {
+        text:
+          "ThroughLine. (n.d.). About Find A Helpline.",
+        href: "https://findahelpline.com/about",
+      },
+      {
+        text:
+          "American Mental Wellness Association. (n.d.). Screening tools. [confirm date]",
+        href: "https://www.americanmentalwellness.org/intervention/screening-tools/",
       },
       {
         text:
@@ -63,23 +83,43 @@ export const sourceGroups = [
       },
       {
         text:
+          "Kashdan, T. B. (n.d.). Social anxiety. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/social-anxiety",
+      },
+      {
+        text:
           "Kessler, R. C., & Wang, P. S. (n.d.). Mood disorders. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
         href: "https://nobaproject.com/modules/mood-disorders",
       },
       {
         text:
-          "Noba Project. (n.d.). ADHD and behavior disorders. In Noba textbook series: Psychology. DEF Publishers.",
-        href: "https://nobaproject.com/modules/adhd-and-behavior-disorders",
+          "Milich, R., & Roberts, W. (n.d.). ADHD and behavior disorders in children. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/adhd-and-behavior-disorders-in-children",
       },
       {
         text:
-          "Noba Project. (n.d.). Autism: Insights from the study of the social brain. In Noba textbook series: Psychology. DEF Publishers.",
-        href: "https://nobaproject.com/modules/autism-spectrum-disorder",
+          "Pelphrey, K. A. (n.d.). Autism: Insights from the study of the social brain. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/autism-insights-from-the-study-of-the-social-brain",
       },
       {
         text:
-          "Noba Project. (n.d.). Schizophrenia spectrum disorders. In Noba textbook series: Psychology. DEF Publishers.",
+          "van Heugten - van der Kloet, D. (n.d.). Dissociative disorders. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/dissociative-disorders",
+      },
+      {
+        text:
+          "Barch, D. M. (n.d.). Schizophrenia spectrum disorders. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
         href: "https://nobaproject.com/modules/schizophrenia-spectrum-disorders",
+      },
+      {
+        text:
+          "Crego, C., & Widiger, T. (n.d.). Personality disorders. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/personality-disorders",
+      },
+      {
+        text:
+          "Patrick, C. J. (n.d.). Psychopathy. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/psychopathy",
       },
       {
         text:
@@ -89,11 +129,37 @@ export const sourceGroups = [
     ],
   },
   {
+    title: "History & treatment",
+    refs: [
+      {
+        text:
+          "Farreras, I. G. (n.d.). History of mental illness. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/history-of-mental-illness",
+      },
+      {
+        text:
+          "Boettcher, H., Hofmann, S. G., & Wu, Q. J. (n.d.). Therapeutic orientations. In R. Biswas-Diener & E. Diener (Eds.), Noba textbook series: Psychology. DEF Publishers.",
+        href: "https://nobaproject.com/modules/therapeutic-orientations",
+      },
+    ],
+  },
+  {
     title: "Background on brain & behavior",
     refs: [
       {
-        text: "BrainFacts.org / Society for Neuroscience. (n.d.). Brain basics and mental health.",
-        href: "https://www.brainfacts.org/",
+        text:
+          "Weening, J. J. T., & de Lange, H. (2023, October 19). How does the brain learn? BrainFacts.org / Society for Neuroscience.",
+        href: "https://www.brainfacts.org/thinking-sensing-and-behaving/learning-and-memory/2023/how-does-the-brain-learn-101923",
+      },
+      {
+        text:
+          "Miller, B. (2018, September 12). Diving in to how our brains process information. The Source, Washington University in St. Louis.",
+        href: "https://source.washu.edu/2018/09/diving-in-to-how-our-brains-process-information/",
+      },
+      {
+        text:
+          "Burket, J. (2019, July 22; updated 2022, August 17). 22 facts about the brain: World Brain Day. Dent Neurologic Institute.",
+        href: "https://www.dentinstitute.com/22-facts-about-the-brain-world-brain-day/",
       },
       {
         text:

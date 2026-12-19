@@ -5,8 +5,11 @@ import { disorders } from "../data/disorders.js";
 import { surveyAreas } from "../data/survey.js";
 import { sorterNot, matchLabels } from "../data/games.js";
 
-export const NAME = Object.fromEntries(disorders.map((d) => [d.id, d.name]));
-export const IDS = disorders.map((d) => d.id);
+// The games use the conditions marked for them (entries with inGames: false,
+// like Personality Disorders and Psychopathy, are on the Information page only).
+export const GAME_CONDITIONS = disorders.filter((d) => d.inGames !== false);
+export const NAME = Object.fromEntries(GAME_CONDITIONS.map((d) => [d.id, d.name]));
+export const IDS = GAME_CONDITIONS.map((d) => d.id);
 
 // Wraps a line in curly quotes. Quotes already inside it become single quotes,
 // so “like “this”” never happens.
@@ -28,7 +31,7 @@ export function shuffle(list, rng = Math.random) {
 // Every sign and every "often mistaken for" line in the guide.
 export function sorterBank() {
   const bank = [];
-  for (const d of disorders) {
+  for (const d of GAME_CONDITIONS) {
     const notes = sorterNot[d.id] || { signs: [], mistaken: [] };
     d.signs.forEach((text, index) =>
       bank.push({ key: `${d.id}-s${index}`, from: d.id, kind: "sign", text, not: notes.signs[index] || [] })

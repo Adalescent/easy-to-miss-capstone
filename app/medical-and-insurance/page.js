@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "Medical & Insurance",
   description:
@@ -16,7 +18,9 @@ export default function MedicalPage() {
             evaluation works, what your coverage might include, and where to
             begin. This page explains the process in plain language. It is
             general information, not medical, legal, or insurance advice — always
-            confirm details with a professional and with your own plan.
+            confirm details with a professional and with your own plan. To
+            compare screening tools, kinds of therapy and medicine, see{" "}
+            <Link href="/information/kinds-of-help">Kinds of help</Link>.
           </p>
         </div>
       </section>
@@ -107,6 +111,11 @@ export default function MedicalPage() {
               <strong>NAMI HelpLine</strong> — call{" "}
               <strong>1-800-950-6264</strong> or text{" "}
               <strong>“HelpLine” to 62640</strong> for information and referrals.
+            </p>
+            <p>
+              <strong>Outside the U.S.</strong> —{" "}
+              <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find A Helpline</a>{" "}
+              lists free, confidential support lines in more than 175 countries.
             </p>
           </div>
 

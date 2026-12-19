@@ -8,7 +8,12 @@ Live site: <https://easy-to-miss-capstone.vercel.app>
 Six pages, matching the website plan from the capstone:
 
 - **Home** — the problem, key statistics, and a guide to the site
-- **Information** — a field guide of overlooked signs behind common conditions
+- **Information** — a field guide of overlooked signs behind 11 conditions, plus
+  four topic pages reached from its own small menu (so the main menu stays the
+  same size): **Your brain** (`/information/brain`), **History**
+  (`/information/history`), **Kinds of help** (`/information/kinds-of-help`:
+  screening tools, therapy approaches, medicine) and **Around the world**
+  (`/information/around-the-world`)
 - **Medical & Insurance** — how evaluation and coverage work, plus steps to get help
 - **Survey** — a private habit check-in (17 questions in 6 areas) plus the capstone's Google Form
 - **Experiences** — visitors share their own experiences under safe-for-school usernames (see section 4)
@@ -68,7 +73,8 @@ You don't need to touch the design to change words. The main content lives in:
 
 | What you want to change | File |
 | --- | --- |
-| The disorder entries (signs, overviews) | `app/data/disorders.js` |
+| The disorder entries (signs, overviews, "By the numbers" facts) | `app/data/disorders.js` (an entry with `inGames: false` stays out of the mini-games, like Personality Disorders and Psychopathy) |
+| The four topic pages under Information | `app/information/brain/`, `history/`, `kinds-of-help/`, `around-the-world/` (each `page.js`); the small topic menu is `app/components/GuideNav.js` |
 | **Survey questions, answer choices, and the Google Form link** | `app/data/survey.js` |
 | The reference list | `app/data/sources.js` |
 | Home page wording | `app/page.js` |

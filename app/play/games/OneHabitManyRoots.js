@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import GameShell from "../GameShell";
-import { buildRootsGame, checkRoots, quoted, NAME } from "../logic";
-import { disorders } from "../../data/disorders";
+import { buildRootsGame, checkRoots, quoted, NAME, GAME_CONDITIONS } from "../logic";
 import { track } from "../../stats/track";
 
 const ROUNDS = 5;
@@ -141,7 +140,7 @@ export default function OneHabitManyRoots({ fx, addStars, onExit }) {
       </p>
 
       <div className="roots-grid" role="group" aria-label="Conditions">
-        {disorders.map((d) => {
+        {GAME_CONDITIONS.map((d) => {
           const picked = picks.includes(d.id);
           const onList = round.truth.includes(d.id);
           let state = "";

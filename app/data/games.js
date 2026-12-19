@@ -39,7 +39,7 @@ export const sorterNot = {
     mistaken: ["anxiety", "autism"],
   },
   dissociation: {
-    signs: [["adhd", "depression"], ["depression", "schizophrenia"], ["schizophrenia", "depression"], ["adhd"]],
+    signs: [["adhd", "depression"], ["depression", "schizophrenia"], ["schizophrenia", "depression"], ["adhd"], ["depression", "bipolar", "anxiety", "adhd"]],
     mistaken: ["adhd"],
   },
   schizophrenia: {
