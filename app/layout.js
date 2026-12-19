@@ -47,8 +47,7 @@ export default function RootLayout({ children }) {
           <FunPanel />
           <FunEffects />
           <SiteStats />
-          {/* only on Vercel, where its script lives (VERCEL is set there) */}
-          {process.env.VERCEL || process.env.ETM_TEST_VERCEL_ANALYTICS ? <VercelAnalytics /> : null}
+          <VercelAnalytics />
         </FunProvider>
       </body>
     </html>

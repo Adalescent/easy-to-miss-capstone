@@ -343,8 +343,8 @@ posts made before that were added in once, on their own days).
 
 **Vercel Web Analytics is lined up with it.** Web Analytics is turned on for
 the Vercel project, and `app/stats/VercelAnalytics.js` adds Vercel's
-`<Analytics />` (from `@vercel/analytics`) to every page, only when the site
-runs on Vercel. Its `beforeSend` rule skips exactly what the site's own counter
+`<Analytics />` (from `@vercel/analytics`) to every page (not on a local test
+computer, where Vercel's script doesn't exist). Its `beforeSend` rule skips exactly what the site's own counter
 skips (the `/admin` pages, Global Privacy Control / Do Not Track, devices
 switched off with "Don't count this device", and the owner while signed in to
 `/admin`), so **page views match**. The dashboard also counts **Visitors** the
