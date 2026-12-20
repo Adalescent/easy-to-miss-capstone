@@ -10,6 +10,7 @@ import { THEMES } from "../../fun/prefs";
 import { MARKET } from "../../data/market";
 import { REACTIONS } from "../../data/reactions";
 import { STICKER_NAMES } from "../../stickers/art";
+import { ORG_IDS } from "../../data/donate";
 
 // Days are counted in the site owner's time zone.
 export const TIME_ZONE = "America/New_York";
@@ -33,6 +34,8 @@ export const PAGES = [
   ["/sources", "Sources"],
   ["/play", "Play"],
   ["/play/market", "Trade Market"],
+  ["/donate", "Give"],
+  ["/donate/thanks", "Give: thank-you page"],
 ];
 export const PAGE_NAMES = Object.fromEntries(PAGES);
 export const pageOf = (path) => (PAGE_NAMES[path] ? path : "other");
@@ -100,6 +103,9 @@ export function countersFor(events) {
       case "form": add("form", Math.min(n, 3)); break;
       case "help": add("help", Math.min(n, 5)); break;
       case "out": add("out", Math.min(n, 10)); break;
+      // Give page: a tap on a group's "Donate" button, or on "Donate to Easy to Miss"
+      case "give": if (ORG_IDS.has(a)) { const m = Math.min(n, 5); add("give", m); add(`give:${a}`, m); } break;
+      case "don": if (a === "open") add("don:open", Math.min(n, 3)); break;
       default: break;
     }
   }

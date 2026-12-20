@@ -21,7 +21,10 @@ export default function SiteStats() {
       const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
       if (!a || a.closest("[data-no-count]")) return;
       const href = a.getAttribute("href") || "";
-      if (FORM.test(href)) track("form");
+      const give = a.getAttribute("data-give");
+      if (give) track("give", give);
+      else if (a.hasAttribute("data-donate")) track("don", "open");
+      else if (FORM.test(href)) track("form");
       else if (HELP.test(href)) track("help");
       else if (/^https?:/i.test(href) && new URL(href, location.href).host !== location.host) track("out");
     };

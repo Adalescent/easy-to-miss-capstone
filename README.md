@@ -5,7 +5,7 @@ Capstone informational website by **Nykayla Boyer Moore**. Built with
 
 Live site: <https://easy-to-miss-capstone.vercel.app>
 
-Six pages, matching the website plan from the capstone:
+Seven pages: the six from the capstone's website plan, plus Give:
 
 - **Home** — the problem, key statistics, and a guide to the site
 - **Information** — a field guide of overlooked signs behind 11 conditions, plus
@@ -18,8 +18,11 @@ Six pages, matching the website plan from the capstone:
 - **Survey** — a private habit check-in (17 questions in 6 areas) plus the capstone's Google Form
 - **Experiences** — visitors share their own experiences under safe-for-school usernames (see section 4)
 - **Sources** — grouped APA references with links
+- **Give** (`/donate`) — eight checked nonprofits with free check-ins, free
+  support and lower-cost therapy (each "Donate" button opens the group's own
+  site), plus the **Support Easy to Miss** Stripe donation link (see section 6)
 
-There is also a seventh page, **Play** (four short mini-games). It only appears
+There is also one more page, **Play** (four short mini-games). It only appears
 while the top-right switch is set to **divergent-interactive** (see "Fun mode"
 below); in **typical-basic** it is hidden and the site looks the way it always did.
 
@@ -79,6 +82,7 @@ You don't need to touch the design to change words. The main content lives in:
 | The reference list | `app/data/sources.js` |
 | Home page wording | `app/page.js` |
 | Medical & Insurance page | `app/medical-and-insurance/page.js` |
+| The Give page: the groups, their ratings and donate links, and the Stripe link | `app/data/donate.js` (the page itself is `app/donate/page.js`; the thank-you page is `app/donate/thanks/page.js`) |
 | Colors and fonts | `app/globals.css` (top `:root` section) |
 | The top-right **typical-basic / divergent-interactive** switch | `app/components/ModeSwitch.js` (what it does) and `app/components/mode-switch.css` (how it looks) |
 | Fun mode: color themes, effects, sound, settings panel | the `app/fun/` folder: `prefs.js` (theme list and saved settings), `fun.css` (the look), `sounds.js` (the sounds), `FunPanel.js` (the Fun settings box) |
@@ -330,6 +334,11 @@ has a time range for every number: **Today, 7 days, 30 days, All time**.
 - **Experiences** — posts, posts held for review, replies, emoji reactions,
   new usernames, reports, rule breaks, appeals, the favorite reactions, and the
   moderation lists.
+- **Donations** — money given through the Stripe link (total, count, and
+  the date and amount of each, read from Stripe), the link itself (test mode
+  for now, with a "Try the test link" button), and anonymous Give-page counts:
+  page views, taps to give to each group, taps on "Donate to Easy to Miss" and
+  thank-you page views. See section 6.
 - The **⋮** menu: refresh, **download every day as a spreadsheet** (CSV, for
   the capstone write-up), **don't count this device** (so your own testing
   doesn't add up), view the site, sign out. The bell jumps to anything waiting.
@@ -373,7 +382,43 @@ ever gets very busy, Vercel → Storage shows how much is used.
 
 ---
 
-## 6. Before you submit — quick checklist
+## 6. Donations (Give page and Stripe)
+
+**Giving to the groups.** The Give page lists eight nonprofits, each checked
+on Dec 20, 2026: a registered 501(c)(3), a good independent review
+(CharityWatch, the BBB Wise Giving Alliance or Charity Navigator, or a state
+health directory), and a "Donate" button that opens the group's **own**
+donation page. That money never passes through this site. Re-check the ratings
+once a year in `app/data/donate.js`.
+
+**Support Easy to Miss (Stripe).** A Stripe **Payment Link** lets people give
+to the site itself:
+
+- The giver chooses the amount ($1–$500, $5 suggested). The button says
+  "Donate", the page says what the money is for and that it isn't
+  tax-deductible, and afterwards Stripe sends them to `/donate/thanks`.
+- **It exists only in Stripe test mode right now** (the Stripe sandbox
+  `acct_1UobRdGiVkbQtMhg`, product "Support Easy to Miss", link
+  `plink_1UoeGPGiVkbQtMhgD0HymJjL`). No real money moves; the public page shows
+  "Opening soon". Try it from the admin page with the test card 4242 4242 4242 4242.
+- **Going live** needs a live Stripe account. Stripe's rules: if you're under
+  18, a parent or guardian has to be the account owner; donations must go to
+  the purpose the page describes (keeping the site online); and you can't
+  collect money on behalf of another group. Then make the same link in live
+  mode, put it in `STRIPE.liveLink` and `STRIPE.liveLinkId` in
+  `app/data/donate.js`, and push. The button appears on its own.
+
+**Tracking.** Every payment is in Stripe (the link's page lists them). To see
+them on `/admin` → Donations too, create a **restricted key** in Stripe with
+only **Checkout Sessions: Read**, add it in Vercel → Settings → Environment
+Variables as `STRIPE_SECRET_KEY`, and redeploy. `app/api/admin/donations/route.js`
+reads the paid checkouts for the link (test key → test link, live key → live
+link) and sends only the date and amount of each: no names, emails or cards.
+Taps on the Give page are counted like everything else (anonymous daily totals).
+
+---
+
+## 7. Before you submit — quick checklist
 
 - [ ] Show the survey questions to your capstone advisor or a school
       counselor before sharing the page, since the topic is sensitive.

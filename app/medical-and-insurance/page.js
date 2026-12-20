@@ -58,7 +58,9 @@ export default function MedicalPage() {
             </li>
             <li>
               If you’re uninsured, ask providers about sliding-scale fees or
-              community mental health centers.
+              community mental health centers. Groups with free check-ins and
+              lower-cost therapy are listed on the{" "}
+              <Link href="/donate">Give</Link> page.
             </li>
           </ul>
 

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./icons";
 import Moderation from "./Moderation";
+import Donations from "./Donations";
 import { Ring, ColumnChart, BarList, SplitBar, VisitCalendar } from "./charts";
 import { RANGES, daysFor, dayRange, shiftDay, sum, summarize, fmt, fmtDay, toCsv } from "./data";
 import { THEME_NAMES, ITEM_NAMES, REACTION_LABELS, dayKey } from "../lib/stats/events";
@@ -15,7 +16,7 @@ const VERCEL_ANALYTICS = "https://vercel.com/nykaylabm-8626/easy-to-miss-capston
 
 /*
   The site owner's dashboard (only reachable at /admin with the admin password).
-  Overview, Visitors, Games & stars, Survey, and Experiences (with moderation).
+  Overview, Visitors, Games & stars, Survey, Experiences (with moderation) and Donations.
   Every number is an anonymous daily total; see app/lib/stats/events.js.
 */
 
@@ -36,6 +37,7 @@ const VIEWS = [
   ["games", "Games & stars", "games"],
   ["survey", "Survey", "survey"],
   ["experiences", "Experiences", "posts"],
+  ["donations", "Donations", "heart"],
 ];
 const VIEW_IDS = VIEWS.map((v) => v[0]);
 
@@ -458,6 +460,10 @@ function Dashboard({ data, reload }) {
               </div>
             ) : null}
 
+            {view === "donations" ? (
+              <Donations Panel={Panel} Stat={Stat} s={s} days={days} rangeName={rangeName} />
+            ) : null}
+
             {view === "survey" ? (
               <div className="adm-grid2">
                 <div className="adm-stats adm-span2">
@@ -520,7 +526,7 @@ function Dashboard({ data, reload }) {
         {VIEWS.map(([id, label, icon]) => (
           <button key={id} type="button" aria-current={view === id ? "page" : undefined} onClick={() => go(id)}>
             <Icon name={icon} />
-            <span>{id === "games" ? "Games" : id === "experiences" ? "Posts" : label}</span>
+            <span>{id === "games" ? "Games" : id === "experiences" ? "Posts" : id === "donations" ? "Give" : label}</span>
             {id === "experiences" && waiting ? <span className="adm-dot" aria-label={`${waiting} waiting`}>{waiting}</span> : null}
           </button>
         ))}

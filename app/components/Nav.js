@@ -10,6 +10,7 @@ const links = [
   { href: "/survey", label: "Survey" },
   { href: "/experiences", label: "Experiences" },
   { href: "/sources", label: "Sources" },
+  { href: "/donate", label: "Give" },
   { href: "/play", label: "Play", funOnly: true }, // only shows in divergent-interactive mode
 ];
 
