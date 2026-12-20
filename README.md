@@ -18,6 +18,10 @@ Seven pages: the six from the capstone's website plan, plus Give:
 - **Survey** — a private habit check-in (17 questions in 6 areas) plus the capstone's Google Form
 - **Experiences** — visitors share their own experiences under safe-for-school usernames (see section 4)
 - **Sources** — grouped APA references with links
+- **Side projects** (`/side-projects`, in the footer) — Nykayla's shop,
+  Lighthouse Ask on Shopify, with its product; just to look, nothing to buy
+  on this site. Links add `utm_source=easy-to-miss` so Shopify's reports show
+  visits from here.
 - **Give** (`/donate`) — eight checked nonprofits with free check-ins, free
   support and lower-cost therapy (each "Donate" button opens the group's own
   site), plus the **Support Easy to Miss** Stripe donation link (see section 6)
@@ -82,6 +86,7 @@ You don't need to touch the design to change words. The main content lives in:
 | The reference list | `app/data/sources.js` |
 | Home page wording | `app/page.js` |
 | Medical & Insurance page | `app/medical-and-insurance/page.js` |
+| Side projects page (the shop and its products) | `app/data/sideProjects.js` (page: `app/side-projects/page.js`; linked from the footer) |
 | The Give page: the groups, their ratings and donate links, and the Stripe link | `app/data/donate.js` (the page itself is `app/donate/page.js`; the thank-you page is `app/donate/thanks/page.js`) |
 | Colors and fonts | `app/globals.css` (top `:root` section) |
 | The top-right **typical-basic / divergent-interactive** switch | `app/components/ModeSwitch.js` (what it does) and `app/components/mode-switch.css` (how it looks) |

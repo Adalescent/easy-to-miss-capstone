@@ -36,6 +36,7 @@ export const PAGES = [
   ["/play/market", "Trade Market"],
   ["/donate", "Give"],
   ["/donate/thanks", "Give: thank-you page"],
+  ["/side-projects", "Side projects"],
 ];
 export const PAGE_NAMES = Object.fromEntries(PAGES);
 export const pageOf = (path) => (PAGE_NAMES[path] ? path : "other");

@@ -22,6 +22,7 @@ export default function Footer() {
             <Link href="/experiences">Experiences</Link>
             <Link href="/sources">Sources</Link>
             <Link href="/donate">Give</Link>
+            <Link href="/side-projects">Side projects</Link>
             <Link href="/play" className="fun-only">Play</Link>
           </div>
           <div>

@@ -1,5 +1,6 @@
 // The "Bakery blog" box in the Sprinkle Profile theme: what changed on the site, newest first.
 export const UPDATES = [
+  { date: "Dec 20, 2026", text: "New Side projects page, in the footer: a peek at Nykayla’s shop, Lighthouse Ask." },
   { date: "Dec 20, 2026", text: "New Give page: checked groups with free check-ins, free support and lower-cost therapy." },
   { date: "Dec 19, 2026", text: "New guide pages: Your brain, History, Kinds of help, Around the world." },
   { date: "Dec 18, 2026", text: "Opened the Trade Market and the first lucky-star theme." },
