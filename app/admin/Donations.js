@@ -13,11 +13,13 @@ import { ORG_NAMES, STRIPE, DONATIONS_OPEN } from "../data/donate";
   and anonymous taps on the Give page (from the site's own counts).
 */
 
-const ACCOUNT = "acct_1UobRdGiVkbQtMhg"; // the Stripe sandbox the test link lives in
+// Stripe dashboard pages for the live account (or the sandbox, while the live link is off)
 const STRIPE_LINK = DONATIONS_OPEN
-  ? `https://dashboard.stripe.com/payment-links/${STRIPE.liveLinkId}`
-  : `https://dashboard.stripe.com/${ACCOUNT}/test/payment-links/${STRIPE.testLinkId}`;
-const STRIPE_KEYS = DONATIONS_OPEN ? "https://dashboard.stripe.com/apikeys" : `https://dashboard.stripe.com/${ACCOUNT}/test/apikeys`;
+  ? `https://dashboard.stripe.com/${STRIPE.account}/payment-links/${STRIPE.liveLinkId}`
+  : `https://dashboard.stripe.com/${STRIPE.testAccount}/test/payment-links/${STRIPE.testLinkId}`;
+const STRIPE_KEYS = DONATIONS_OPEN
+  ? `https://dashboard.stripe.com/${STRIPE.account}/apikeys`
+  : `https://dashboard.stripe.com/${STRIPE.testAccount}/test/apikeys`;
 const VERCEL_ENV = "https://vercel.com/nykaylabm-8626/easy-to-miss-capstone/settings/environment-variables";
 
 const money = (cents, currency = "usd") =>
@@ -71,7 +73,10 @@ export default function Donations({ Panel, Stat, s, days, rangeName }) {
         action={<span className="adm-chip">{DONATIONS_OPEN ? "Live" : "Test mode"}</span>}
       >
         {DONATIONS_OPEN ? (
-          <p>The Give page shows the <strong>Donate to Easy to Miss</strong> button. People choose ${STRIPE.minimum}–${STRIPE.maximum}, and Stripe sends them to the thank-you page after.</p>
+          <>
+            <p>The Give page shows the <strong>Donate to Easy to Miss</strong> button. People choose ${STRIPE.minimum}–${STRIPE.maximum}, and Stripe sends them to the thank-you page after. This link takes <strong>real money</strong>.</p>
+            <p className="adm-muted">Payouts go to the bank account in your Stripe account. Refunds are made in Stripe.</p>
+          </>
         ) : (
           <>
             <p>

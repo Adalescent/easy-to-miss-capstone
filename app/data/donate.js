@@ -128,17 +128,20 @@ export const ORG_NAMES = Object.fromEntries(ORGS.map((o) => [o.id, o.name]));
   "Support Easy to Miss": a Stripe Payment Link (the giver picks the amount,
   $1 to $500, preset $5). After paying, Stripe sends people to /donate/thanks.
 
-  Right now only the TEST link exists (Stripe sandbox, no real money). The
-  public page shows "opening soon" until liveLink is filled in. To go live:
-  make the same link in the live Stripe account, paste it and its id below,
-  and push. The admin page (Donations) reads the payments through
+  LIVE since Dec 20, 2026: the live Stripe account "Easy To Miss Capstone"
+  (acct_1UocsJGjgyL6ep7y), product prod_VqM510BpOAwEAN. Real money.
+  The test copy (Stripe sandbox, no real money) stays for trying things out.
+  Set liveLink to null to hide the button again (the page then says
+  "opening soon"). The admin page (Donations) reads the payments through
   STRIPE_SECRET_KEY in Vercel.
 */
 export const STRIPE = {
+  account: "acct_1UocsJGjgyL6ep7y",
+  testAccount: "acct_1UobRdGiVkbQtMhg",
   testLink: "https://donate.stripe.com/test_28EaEXbhY7L6cRKbMn6Na00",
   testLinkId: "plink_1UoeGPGiVkbQtMhgD0HymJjL",
-  liveLink: null,
-  liveLinkId: null,
+  liveLink: "https://donate.stripe.com/00w14n99U5Txemr62EdjO00",
+  liveLinkId: "plink_1Uog6mGjgyL6ep7yqtbE8C0a",
   minimum: 1,
   maximum: 500,
 };

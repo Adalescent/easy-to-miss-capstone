@@ -397,16 +397,19 @@ to the site itself:
 - The giver chooses the amount ($1–$500, $5 suggested). The button says
   "Donate", the page says what the money is for and that it isn't
   tax-deductible, and afterwards Stripe sends them to `/donate/thanks`.
-- **It exists only in Stripe test mode right now** (the Stripe sandbox
-  `acct_1UobRdGiVkbQtMhg`, product "Support Easy to Miss", link
-  `plink_1UoeGPGiVkbQtMhgD0HymJjL`). No real money moves; the public page shows
-  "Opening soon". Try it from the admin page with the test card 4242 4242 4242 4242.
-- **Going live** needs a live Stripe account. Stripe's rules: if you're under
-  18, a parent or guardian has to be the account owner; donations must go to
-  the purpose the page describes (keeping the site online); and you can't
-  collect money on behalf of another group. Then make the same link in live
-  mode, put it in `STRIPE.liveLink` and `STRIPE.liveLinkId` in
-  `app/data/donate.js`, and push. The button appears on its own.
+- **It's live (since Dec 20, 2026)** in the Stripe account "Easy To Miss
+  Capstone" (`acct_1UocsJGjgyL6ep7y`): product "Support Easy to Miss"
+  (`prod_VqM510BpOAwEAN`), link `plink_1Uog6mGjgyL6ep7yqtbE8C0a` =
+  <https://donate.stripe.com/00w14n99U5Txemr62EdjO00>. Real money; payouts go
+  to the bank account in Stripe.
+- A test copy stays in the Stripe sandbox (`acct_1UobRdGiVkbQtMhg`, link
+  `plink_1UoeGPGiVkbQtMhgD0HymJjL`) for trying changes with the test card
+  4242 4242 4242 4242.
+- To pause donations, set `STRIPE.liveLink` to `null` in `app/data/donate.js`
+  and push (the page goes back to "Opening soon"), or turn the link off in Stripe.
+- Stripe's rules: donations must go to the purpose the page describes
+  (keeping the site online), and you can't collect money on behalf of another
+  group. Stripe needs Managed Payments turned off for donation links.
 
 **Tracking.** Every payment is in Stripe (the link's page lists them). To see
 them on `/admin` → Donations too, create a **restricted key** in Stripe with
